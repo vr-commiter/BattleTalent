@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 2,
+  "modVersion": "1.4.22",
+  "zipLine": {
+    "eventNames": ["LeftHandZipLine", "RightHandZipLine"],
+    "selectBy": "supportingLocalHand",
+    "cadence": "perHand",
+    "intervalMilliseconds": 80,
+    "firstPulse": "onConfirmedHandSupport",
+    "repeatWhile": "handSupportsLocalRiderMovingAlongRope",
+    "clock": "unscaled",
+    "missedPulses": "skip"
+  },
+  "sustainedSkills": {
+    "intervalMilliseconds": 80,
+    "clock": "unscaled",
+    "eligibility": "sustainedControllerHapticsDuringLocalUse",
+    "propulsionModule": "FlyingBroomScript",
+    "controllerPulseModules": [
+      "ArrowPullerScript", "CrossBowPullerScript", "CrossBowConnectPullerScript",
+      "ChainHammerScript", "ElectricSawScript", "SpellBaseScript", "SpellMindControlScript",
+      "SpellWildCallingScript", "VampireAxeScript"
+    ],
+    "firstPulse": "onConfirmedControllerActivity",
+    "missedPulses": "skip",
+    "singleRelease": "once"
+  },
+  "damageDirection": {
+    "logField": "angle",
+    "unit": "degrees",
+    "reference": "cameraHorizontalForwardAtImpact",
+    "source": "responsibleMonsterPosition",
+    "physicalProjectileSource": "responsibleNpcForThisFlight",
+    "origin": "localPlayerBodyPosition",
+    "positive": "counterclockwiseFromAbove",
+    "front": 0, "left": 90, "back": 180, "right": 270,
+    "range": "[0,360)",
+    "unknown": "unknown",
+    "trackingFallback": "activeLocalHeadset",
+    "event": "PlayerDamage",
+    "horizontalSectors": 8,
+    "knownAnglePlayback": "rotateCopyOfFrontTemplate",
+    "unknownAnglePlayback": "playUnmodifiedNamedTemplate",
+    "verticalInput": 0
+  },
+  "ordinaryHandImpact": {
+    "handEventSuffixes": ["MeleeHit", "PunchHit", "WeaponSurfaceHit", "WeaponPropHit", "PunchSurfaceHit", "PunchPropHit"],
+    "betweenLocalHands": ["WeaponClash", "ShieldClash"],
+    "minimumNormalSpeedMetersPerSecond": 2.6,
+    "requiresLocalStrike": true,
+    "appliesToPlayerHealthLoss": false
+  },
+  "legacyEffectCount": 28,
+  "activeEventCount": 144,
+  "grabEventNames": ["LeftHandGrabItem", "RightHandGrabItem"],
+  "confirmedGrip": {
+    "eventSet": "grabEventNames",
+    "selectBy": "receivingHand",
+    "alsoOnForcePullCatch": true
+  },
+  "slotTake": {
+    "eventSet": "slotEventNames",
+    "selectBy": "sourceSlot",
+    "gloveEvent": "Output",
+    "onNewGrip": { "eventSet": "grabEventNames", "selectBy": "receivingHand" }
+  },
+  "slotEventNames": [
+    "LeftBackSlot", "RightBackSlot", "LeftWaistSlot", "RightWaistSlot", "LeftHipSLot", "RightHipSLot",
+    "LeftGloveSlotInput", "LeftGloveSlotOutput", "RightGloveSlotInput", "RightGloveSlotOutput",
+    "BodySlot", "ItemSlot", "ScabbardSlot", "GemRingSlot", "GemQueueSlot"
+  ],
+  "migrationHistory": [{
+    "fromVersion": "1.2.1",
+    "toVersion": "1.3.0",
+    "fromActiveCount": 114,
+    "toActiveCount": 119,
+    "retiredEventNames": [
+      "LeftHandGrab", "RightHandGrab", "LeftHandSlotStore", "RightHandSlotStore", "LeftHandSlotTake",
+      "RightHandSlotTake"
+    ],
+    "addedEventNames": [
+      "LeftHandGrabItem", "RightHandGrabItem", "BackSlot", "WaistSlot", "LegSlot", "GloveSlot", "BodySlot",
+      "ItemSlot", "ScabbardSlot", "GemRingSlot", "GemQueueSlot"
+    ]
+  }, {
+    "fromVersion": "1.3.0",
+    "toVersion": "1.3.1",
+    "fromActiveCount": 119,
+    "toActiveCount": 121,
+    "retiredEventNames": [
+      "BackSlot",
+      "WaistSlot"
+    ],
+    "addedEventNames": [
+      "LeftBackSlot",
+      "RightBackSlot",
+      "LeftWaistSlot",
+      "RightWaistSlot"
+    ]
+  }, {
+    "fromVersion": "1.3.1",
+    "toVersion": "1.4.0",
+    "fromActiveCount": 121,
+    "toActiveCount": 137,
+    "retiredEventNames": [],
+    "addedEventNames": [
+      "LeftHandWeaponSurfaceHit",
+      "RightHandWeaponSurfaceHit",
+      "LeftHandWeaponPropHit",
+      "RightHandWeaponPropHit",
+      "LeftHandPunchSurfaceHit",
+      "RightHandPunchSurfaceHit",
+      "LeftHandPunchPropHit",
+      "RightHandPunchPropHit",
+      "LeftHandObjectBreak",
+      "RightHandObjectBreak",
+      "LeftHandDoorUnlatch",
+      "RightHandDoorUnlatch",
+      "LeftHandBellPull",
+      "RightHandBellPull",
+      "LeftHandRopeCut",
+      "RightHandRopeCut"
+    ]
+  }, {
+    "fromVersion": "1.4.1",
+    "toVersion": "1.4.2",
+    "fromActiveCount": 137,
+    "toActiveCount": 138,
+    "retiredEventNames": [],
+    "addedEventNames": ["PlayerHeartbeat"]
+  }, {
+    "fromVersion": "1.4.8",
+    "toVersion": "1.4.9",
+    "fromActiveCount": 138,
+    "toActiveCount": 147,
+    "retiredEventNames": [],
+    "addedEventNames": [
+      "LeftHandAttackCharge", "RightHandAttackCharge", "LeftHandPumpStroke", "RightHandPumpStroke",
+      "LeftHandReinsTurn", "RightHandReinsTurn", "LeftHandWeaponBind", "RightHandWeaponBind", "PlayerEarthShake"
+    ],
+    "routing": {
+      "ordinaryGrab": {
+        "eventSet": "grabEventNames",
+        "selectBy": "hand"
+      },
+      "takeIntoHand": {
+        "eventSet": "grabEventNames",
+        "selectBy": "hand",
+        "action": "take"
+      },
+      "store": {
+        "eventSet": "slotEventNames",
+        "selectBy": "slot",
+        "action": "store"
+      },
+      "ejectWithoutCatch": {
+        "eventSet": "slotEventNames",
+        "selectBy": "slot",
+        "action": "eject"
+      },
+      "drawWithoutCatch": {
+        "eventSet": "slotEventNames",
+        "selectBy": "slot",
+        "action": "take"
+      }
+    }
+  }, {
+    "fromVersion": "1.4.9",
+    "toVersion": "1.4.10",
+    "fromActiveCount": 147,
+    "toActiveCount": 148,
+    "retiredEventNames": ["PlayerZipLine"],
+    "addedEventNames": ["LeftHandZipLine", "RightHandZipLine"],
+    "routing": {
+      "zipLine": {
+        "eventSet": "zipLine.eventNames",
+        "selectBy": "supportingLocalHand"
+      },
+      "ordinaryGrab": {
+        "eventSet": "grabEventNames",
+        "selectBy": "hand"
+      },
+      "takeIntoHand": {
+        "eventSet": "grabEventNames",
+        "selectBy": "hand",
+        "action": "take"
+      },
+      "store": {
+        "eventSet": "slotEventNames",
+        "selectBy": "slot",
+        "action": "store"
+      },
+      "ejectWithoutCatch": {
+        "eventSet": "slotEventNames",
+        "selectBy": "slot",
+        "action": "eject"
+      },
+      "drawWithoutCatch": {
+        "eventSet": "slotEventNames",
+        "selectBy": "slot",
+        "action": "take"
+      }
+    }
+  }, {
+    "fromVersion": "1.4.11",
+    "toVersion": "1.4.12",
+    "fromActiveCount": 148,
+    "toActiveCount": 146,
+    "retiredEventNames": ["LeftHandWeaponDryFire", "RightHandWeaponDryFire"],
+    "addedEventNames": []
+  }, {
+    "fromVersion": "1.4.12",
+    "toVersion": "1.4.13",
+    "fromActiveCount": 146,
+    "toActiveCount": 144,
+    "retiredEventNames": ["LeftHandAttackCharge", "RightHandAttackCharge"],
+    "addedEventNames": []
+  }, {
+    "fromVersion": "1.4.15",
+    "toVersion": "1.4.16",
+    "fromActiveCount": 144,
+    "toActiveCount": 145,
+    "retiredEventNames": [],
+    "addedEventNames": ["PlayerFocusStart"]
+  }, {
+    "fromVersion": "1.4.16",
+    "toVersion": "1.4.17",
+    "fromActiveCount": 145,
+    "toActiveCount": 144,
+    "retiredEventNames": ["LeftHandBowDraw", "RightHandBowDraw"],
+    "addedEventNames": ["BowDraw"]
+  }, {
+    "fromVersion": "1.4.18",
+    "toVersion": "1.4.19",
+    "fromActiveCount": 144,
+    "toActiveCount": 147,
+    "retiredEventNames": ["GloveSlot"],
+    "addedEventNames": ["LeftGloveSlotInput", "LeftGloveSlotOutput", "RightGloveSlotInput", "RightGloveSlotOutput"]
+  }, {
+    "fromVersion": "1.4.19",
+    "toVersion": "1.4.20",
+    "fromActiveCount": 147,
+    "toActiveCount": 143,
+    "retiredEventNames": ["PlayerDamageFront", "PlayerDamageLeft", "PlayerDamageBack", "PlayerDamageRight"],
+    "addedEventNames": []
+  }],
+  "migration": {
+    "fromVersion": "1.4.20",
+    "toVersion": "1.4.21",
+    "fromActiveCount": 143,
+    "toActiveCount": 144,
+    "retiredEventNames": ["LegSlot"],
+    "addedEventNames": ["LeftHipSLot", "RightHipSLot"]
+  },
+  "activeEventNames": [
+    "BodySlot", "BowDraw", "GemQueueSlot", "GemRingSlot", "ItemSlot", "LeftBackSlot",
+    "LeftGloveSlotInput", "LeftGloveSlotOutput",
+    "LeftHandArrowNock", "LeftHandBellPull", "LeftHandBowFire",
+    "LeftHandCharacterGrab", "LeftHandChargeReady", "LeftHandClimbGrab", "LeftHandCrossbowLaunch",
+    "LeftHandDeflect", "LeftHandDoorUnlatch", "LeftHandElementalGunFire", "LeftHandForcePullCatch",
+    "LeftHandGrabItem", "LeftHandGrenadeThrow", "LeftHandItemUse", "LeftHandLaserFire",
+    "LeftHandLauncherFire", "LeftHandManaDenied", "LeftHandMeleeHit", "LeftHandObjectBreak",
+    "LeftHandParry", "LeftHandPistolFire", "LeftHandPumpStroke", "LeftHandPunchHit", "LeftHandPunchPropHit",
+    "LeftHandPunchSurfaceHit", "LeftHandReinsTurn", "LeftHandRopeCut", "LeftHandShieldClash", "LeftHandShotgunFire",
+    "LeftHandSpellCast", "LeftHandStaffElementChange", "LeftHandStaffEmpower", "LeftHandStormGunFire",
+    "LeftHandWandCast", "LeftHandWandSummon", "LeftHandWeaponBind", "LeftHandWeaponClash",
+    "LeftHandWeaponDurabilityEmpty", "LeftHandWeaponEnchanted", "LeftHandWeaponForged",
+    "LeftHandWeaponFragile", "LeftHandWeaponPropHit", "LeftHandWeaponReload", "LeftHandWeaponRepaired",
+    "LeftHandWeaponSkillActivate", "LeftHandWeaponSkillRelease", "LeftHandWeaponStab",
+    "LeftHandWeaponSurfaceHit", "LeftHandWeaponWithdraw", "LeftHandZipLine", "LeftHipSLot", "LeftWaistSlot", "PlayerAirJump",
+    "PlayerBleeding", "PlayerDamage", "PlayerDash", "PlayerDeath", "PlayerEarthShake", "PlayerElectricHit", "PlayerFireHit",
+    "PlayerFocusEnd", "PlayerFocusStart", "PlayerFreeze", "PlayerHardLanding", "PlayerHeal", "PlayerHeartbeat", "PlayerIceSlide", "PlayerJump",
+    "PlayerKnockback", "PlayerLaunched", "PlayerLowHealth", "PlayerPoisoned", "PlayerPostureBreak",
+    "PlayerRevive", "PlayerShieldBreak", "PlayerShieldHit", "PlayerSlowed", "PlayerTeleport",
+    "PlayerThaw", "PlayerWallJump", "RightBackSlot", "RightGloveSlotInput", "RightGloveSlotOutput", "RightHandArrowNock",
+    "RightHandBellPull", "RightHandBowFire", "RightHandCharacterGrab",
+    "RightHandChargeReady", "RightHandClimbGrab", "RightHandCrossbowLaunch", "RightHandDeflect",
+    "RightHandDoorUnlatch", "RightHandElementalGunFire", "RightHandForcePullCatch", "RightHandGrabItem",
+    "RightHandGrenadeThrow", "RightHandItemUse", "RightHandLaserFire", "RightHandLauncherFire",
+    "RightHandManaDenied", "RightHandMeleeHit", "RightHandObjectBreak", "RightHandParry",
+    "RightHandPistolFire", "RightHandPumpStroke", "RightHandPunchHit", "RightHandPunchPropHit", "RightHandPunchSurfaceHit",
+    "RightHandReinsTurn", "RightHandRopeCut", "RightHandShieldClash", "RightHandShotgunFire", "RightHandSpellCast",
+    "RightHandStaffElementChange", "RightHandStaffEmpower", "RightHandStormGunFire", "RightHandWandCast",
+    "RightHandWandSummon", "RightHandWeaponBind", "RightHandWeaponClash",
+    "RightHandWeaponDurabilityEmpty", "RightHandWeaponEnchanted", "RightHandWeaponForged",
+    "RightHandWeaponFragile", "RightHandWeaponPropHit", "RightHandWeaponReload",
+    "RightHandWeaponRepaired", "RightHandWeaponSkillActivate", "RightHandWeaponSkillRelease",
+    "RightHandWeaponStab", "RightHandWeaponSurfaceHit", "RightHandWeaponWithdraw", "RightHandZipLine", "RightHipSLot", "RightWaistSlot",
+    "ScabbardSlot"
+  ],
+  "handEventSuffixes": [
+    "CrossbowLaunch", "ElementalGunFire", "ItemUse", "LaserFire", "SpellCast", "StaffElementChange",
+    "StaffEmpower", "StormGunFire", "WandCast", "WandSummon", "WeaponSkillActivate",
+    "WeaponSkillRelease", "ArrowNock", "CharacterGrab", "ChargeReady", "ClimbGrab",
+    "ForcePullCatch", "ManaDenied", "PunchHit", "ShieldClash", "WeaponClash",
+    "WeaponDurabilityEmpty", "WeaponEnchanted", "WeaponForged", "WeaponFragile", "WeaponReload",
+    "WeaponRepaired", "WeaponStab", "WeaponWithdraw", "WeaponSurfaceHit", "WeaponPropHit",
+    "PunchSurfaceHit", "PunchPropHit", "ObjectBreak", "DoorUnlatch", "BellPull", "RopeCut",
+    "PumpStroke", "ReinsTurn", "WeaponBind", "ZipLine"
+  ],
+  "sharedActionEventNames": ["BowDraw"],
+  "bodyEventNames": [
+    "PlayerAirJump", "PlayerBleeding", "PlayerDash", "PlayerDeath", "PlayerEarthShake", "PlayerElectricHit", "PlayerFireHit",
+    "PlayerFocusEnd", "PlayerFocusStart", "PlayerFreeze", "PlayerHardLanding", "PlayerHeartbeat", "PlayerIceSlide", "PlayerJump", "PlayerKnockback",
+    "PlayerLaunched", "PlayerLowHealth", "PlayerPoisoned", "PlayerPostureBreak", "PlayerRevive",
+    "PlayerShieldBreak", "PlayerShieldHit", "PlayerSlowed", "PlayerTeleport", "PlayerThaw", "PlayerWallJump"
+  ],
+  "skillStages": [
+    "CameraModeFollowPosition", "CameraModeFollowWithRotation", "CameraModeStayStill",
+    "ItemDrink", "WeaponEnchantApplied", "WeaponEnchantRemoved", "WeaponEnchantUse"
+  ],
+  "triggerEdges": []
+}

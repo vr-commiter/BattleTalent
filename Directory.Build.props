@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <GameDirectory Condition="'$(GameDirectory)' == '' and Exists('$(MSBuildThisFileDirectory)GameDirectory.local.txt')">$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)GameDirectory.local.txt').Trim())</GameDirectory>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>BattleTalent_TrueGear</AssemblyName>
+    <RootNamespace>BattleTalent_TrueGear</RootNamespace>
+    <Product>Battle Talent TrueGear</Product>
+    <Version>1.4.22</Version>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDirectory Condition="'$(GameDirectory)' == ''">$(MSBuildProjectDirectory)\..\..</GameDirectory>
+    <CoreDirectory>$(GameDirectory)\BepInEx\core</CoreDirectory>
+    <InteropDirectory>$(GameDirectory)\BepInEx\interop</InteropDirectory>
+    <PathMap>$(MSBuildProjectDirectory)=BattleTalent_TrueGear</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <Compile Include="Feedback.cs" />
+    <Compile Include="DirectionalFeedback.cs" />
+    <Compile Include="NpcThrownDamage.cs" />
+    <Compile Include="WeaponSkills.cs" />
+    <Compile Include="StaffWeapons.cs" />
+    <Compile Include="NativeWeaponResults.cs" />
+    <Compile Include="WineAndItems.cs" />
+    <Compile Include="EquipmentEvents.cs" />
+    <Compile Include="ScabbardSlots.cs" />
+    <Compile Include="BodySlotEvents.cs" />
+    <Compile Include="ItemSocketEvents.cs" />
+    <Compile Include="BodyReactions.cs" />
+    <Compile Include="HeartbeatEvents.cs" />
+    <Compile Include="HandContactEvents.cs" />
+    <Compile Include="SurfaceContactEvents.cs" />
+    <Compile Include="HeldItemClashEvents.cs" />
+    <Compile Include="AdditionalHapticEvents.cs" />
+    <Compile Include="WorldInteractionEvents.cs" />
+    <Compile Include="MovementEvents.cs" />
+    <Compile Include="SpellHooks.cs" />
+    <Compile Include="ControllerChargeHaptics.cs" />
+    <Compile Include="NativeActionHaptics.cs" />
+    <Compile Include="ScriptObservations.cs" />
+    <EmbeddedResource Include="ScriptObservations.json" LogicalName="BattleTalent_TrueGear.ScriptObservations.json" />
+    <Reference Include="TrueGearSDK" HintPath="libs\TrueGearSDK.dll" Private="true" />
+    <Reference Include="$(InteropDirectory)\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(CoreDirectory)\BepInEx.*.dll;$(CoreDirectory)\0Harmony.dll;$(CoreDirectory)\Il2CppInterop.Runtime.dll;$(CoreDirectory)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(InteropDirectory)\Assembly-CSharp.dll;$(InteropDirectory)\UnityEngine.CoreModule.dll;$(InteropDirectory)\UnityEngine.PhysicsModule.dll;$(InteropDirectory)\Il2Cppmscorlib.dll;$(InteropDirectory)\Il2CppSystem.Core.dll;$(InteropDirectory)\Mirror.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckInputs" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(InteropDirectory)\Assembly-CSharp.dll')" Text="GameDirectory must point to Battle Talent with generated BepInEx IL2CPP interop assemblies." />
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\libs\TrueGearSDK.dll')" Text="Missing the original TrueGearSDK.dll in libs." />
+  </Target>
+</Project>

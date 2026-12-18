@@ -1,0 +1,35 @@
+# Local dependencies and game installation
+/GameDirectory.local.txt
+/libs/
+*.dll
+*.pdb
+*.exe
+*.user
+*.suo
+*.log
+.env
+.env.*
+
+# IDE and build output
+.vs/
+.idea/
+.vscode/
+bin/
+obj/
+TestResults/
+
+# Private analysis, release history and local effects
+/Analysis.md
+/verification.json
+/Backups/
+/dist/
+/BattleTalent-*-Offline/
+/EffectInputs/
+/Effects/*
+!/Effects/manifest.json
+*.zip
+*.asset_json
+*.eff_asset
+*.eff
+*.mod
+truegear.info

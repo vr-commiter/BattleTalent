@@ -1,0 +1,1396 @@
+[
+  {
+    "module": "SpellBaseScript",
+    "sha256": "2e58a7df74eb1cd69ca250d7bcfb5a7a9fcb5fd3f7ec66d4b710697d38e68a75",
+    "edits": [
+      {
+        "find": "function spellBase:Awake()",
+        "replace": "local function btEmit(self, hand) btHandPulse(self, hand, 'WeaponSkillActivate') end\nlocal function btValid(self, hand) return not IsNullOrDestroyed(self.enchantingPu) and self.enchantingPu:GetPrimaryHand() == hand end\nfunction spellBase:Awake()"
+      },
+      {
+        "find": "    fo:FlyStart((dir.sqrMagnitude > 1 and dir.normalized or dir) * self.intensity)",
+        "replace": "    fo:FlyStart((dir.sqrMagnitude > 1 and dir.normalized or dir) * self.intensity)\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "                                    hand:HapticPulse(hand.character.skillOpenHapticCurve, 0.2)",
+        "replace": "                                    hand:HapticPulse(hand.character.skillOpenHapticCurve, 0.2)\n                                    btControllerPulse(self, hand, 'SpellBase', btEmit, 0.2, btValid)"
+      },
+      {
+        "find": "function spellBase:StopEnchanting(pu)",
+        "replace": "function spellBase:StopEnchanting(pu)\n    btEndController(self, 'SpellBase')"
+      },
+      {
+        "find": "function spellBase:StartEnchanting(pu)",
+        "replace": "function spellBase:StartEnchanting(pu)\n    btEndController(self, 'SpellBase')"
+      },
+      {
+        "find": "function spellBase:StopDetectingEnchant()",
+        "replace": "function spellBase:StopDetectingEnchant()\n    btEndController(self, 'SpellBase')"
+      },
+      {
+        "find": "            self:AllowTrigger(false)",
+        "replace": "            self:AllowTrigger(false)\n            btEndController(self, 'SpellBase')"
+      }
+    ]
+  },
+  {
+    "module": "SpellEarthScript",
+    "sha256": "9fb8da42f960f6fad0a0e1cc6462a5f770f06a12cd22afc7d10d5211ede75f19",
+    "edits": [
+      {
+        "find": "    self.fo:FlyStart((dir.sqrMagnitude > 1 and dir.normalized or dir) * self.intensity)",
+        "replace": "    self.fo:FlyStart((dir.sqrMagnitude > 1 and dir.normalized or dir) * self.intensity)\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "                    self.summonGo = weaponGo",
+        "replace": "                    self.summonGo = weaponGo\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "        self.summonGo = go\n    end",
+        "replace": "        self.summonGo = go\n        btReport(self, 'SpellCast')\n    end"
+      }
+    ]
+  },
+  {
+    "module": "SpellTornadoScript",
+    "sha256": "dc73ccb96e0471019df30c65bdf806d6fa536af76bdf20ac5c428bab015cff5e",
+    "edits": [
+      {
+        "find": "    slash.trans.rotation = UE.Quaternion.LookRotation(self.slashDir, UE.Vector3.up)",
+        "replace": "    slash.trans.rotation = UE.Quaternion.LookRotation(self.slashDir, UE.Vector3.up)\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "SpellBlackHoleScript",
+    "sha256": "7c5a93de68c04d4a05fd3ae64c02c79280c00dfc171b4e965791342fa5205861",
+    "edits": [
+      {
+        "find": "        fo = self.host:CreateFlyObj(self.summonObjName, pos, dir.normalized, self:CalVel(hand, otherHand))\n    end\n    fo.trans.rotation = UE.Quaternion.LookRotation(dir)",
+        "replace": "        fo = self.host:CreateFlyObj(self.summonObjName, pos, dir.normalized, self:CalVel(hand, otherHand))\n    end\n    fo.trans.rotation = UE.Quaternion.LookRotation(dir)\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "SpellWindScript",
+    "sha256": "a499e1b16555b0c7c180593e89686225c7f83987939f12b9f87fd0ceb5fb2d2b",
+    "edits": [
+      {
+        "find": "function spellWind:OnAwake()",
+        "replace": "local function btEmit(self) btReport(self, 'SpellCast') end\nlocal function btValid(self, token) return self.skillType == self.baseSkill and self.character == token and self.btTgWindOutput == true end\nfunction spellWind:OnAwake()"
+      },
+      {
+        "find": "    \n    fo.trans.rotation = UE.Quaternion.LookRotation(dir, UE.Vector3.up)",
+        "replace": "    \n    fo.trans.rotation = UE.Quaternion.LookRotation(dir, UE.Vector3.up)\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "    self.character:AddForce(vec * self.dragForce)",
+        "replace": "    self.character:AddForce(vec * self.dragForce)\n    if self.dragForce > 0 and vec.sqrMagnitude > 0 then self.btTgWindOutput = true end"
+      },
+      {
+        "find": "function spellWind:StopFly()",
+        "replace": "function spellWind:StopFly()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "        local pushCount = self:PushPu()",
+        "replace": "        local pushCount = self:PushPu()\n        self.btTgWindOutput = pushCount > 0"
+      },
+      {
+        "find": "function spellWind:UnSlotSpell(slot)",
+        "replace": "function spellWind:UnSlotSpell(slot)\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "        self:UpdateFly()\n    end\nend",
+        "replace": "        self:UpdateFly()\n        if self.btTgWindOutput and self.character then\n            btOnce(self, 'active', self.character, true, btEmit, btValid)\n        end\n    end\nend"
+      }
+    ]
+  },
+  {
+    "module": "SpellFireBallScript",
+    "sha256": "ddf5e71c3ffd5922d357ec391cdb781d1bd41b9caf3ac7d7e307965923517e23",
+    "edits": [
+      {
+        "find": "        firePath = self.host:CreateFlyObj(self.summonObjName, spawnPos, spawnDir, self.summonFoVel)\n    end",
+        "replace": "        firePath = self.host:CreateFlyObj(self.summonObjName, spawnPos, spawnDir, self.summonFoVel)\n    end\n    if firePath then btReport(self, 'SpellCast') end"
+      }
+    ]
+  },
+  {
+    "module": "SpellArcaneScript",
+    "sha256": "70e2dc724f81fd29f6fb5663f122b454e56b8366dba193477e6a93cf1bc5b4f7",
+    "edits": [
+      {
+        "find": "    arcaneball.trans.rotation = UE.Quaternion.LookRotation(dir, -self.host.interact.trans.right)",
+        "replace": "    arcaneball.trans.rotation = UE.Quaternion.LookRotation(dir, -self.host.interact.trans.right)\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "SpellAbyssalFaithScript",
+    "sha256": "c55b5b3d3ad34152249b49bffe52c931e3bc24f219ec47b01be7c1dbef4e8ee1",
+    "edits": [
+      {
+        "find": "    self.skillOn = true",
+        "replace": "    self.skillOn = true\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "SpellBloodSacrificeScript",
+    "sha256": "c5183dedcec4ce9cad387110e489a64d84368e56610b09d2690314b59bbbc42d",
+    "edits": [
+      {
+        "find": "    BloodSacrifice_ActiveList[self.affectCharacter] = self",
+        "replace": "    BloodSacrifice_ActiveList[self.affectCharacter] = self\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "SpellMindControlScript",
+    "sha256": "4ef49d5a168eb740985fd4f52b75bcd7ae75d9a2a04ea646d8c5ce400c583600",
+    "edits": [
+      {
+        "find": "function SpellMindControl:Awake()",
+        "replace": "local function btEmit(self, hand) btHandPulse(self, hand, 'WeaponSkillActivate') end\nlocal function btValid(self, hand) return self.hand == hand and self.btTgMindCharge end\nfunction SpellMindControl:Awake()"
+      },
+      {
+        "find": "        fc.ai:FollowCommand(character.aiProxy)",
+        "replace": "        fc.ai:FollowCommand(character.aiProxy)\n    if fc.attr.camp == character.attr.camp then btReport(self, 'SpellCast') end"
+      },
+      {
+        "find": "    self.chargeTimeId = CL.Scheduler.Create(self,\n        function(sche, t, s)",
+        "replace": "    btEndController(self, 'SpellMindControl')\n    self.btTgMindCharge = true\n    self.chargeTimeId = CL.Scheduler.Create(self,\n        function(sche, t, s)"
+      },
+      {
+        "find": "            self.hand:HapticPulse(self.hand.character.skillChargeHapticCurve, 0.1, 0.5)",
+        "replace": "            self.hand:HapticPulse(self.hand.character.skillChargeHapticCurve, 0.1, 0.5)\n            btControllerPulse(self, self.hand, 'SpellMindControl', btEmit, 0.1, btValid)"
+      },
+      {
+        "find": "function SpellMindControl:StopControlCharge()",
+        "replace": "function SpellMindControl:StopControlCharge()\n    self.btTgMindCharge = false\n    btEndController(self, 'SpellMindControl')"
+      },
+      {
+        "find": "function SpellMindControl:UnSlotSpell(slot)",
+        "replace": "function SpellMindControl:UnSlotSpell(slot)\n    self.btTgMindCharge = false\n    btEndController(self, 'SpellMindControl')"
+      }
+    ]
+  },
+  {
+    "module": "SpellForceScript",
+    "sha256": "fb70875b6c7d002662f65f4bbfea766249e9583bf7b4c1ded53f9de611c231ab",
+    "edits": [
+      {
+        "find": "function forceSpell:CleanupForceRuntime()",
+        "replace": "local function btEmit(self) btReport(self, 'SpellCast') end\nlocal function btValid(self, token) return self.connectionBuilt and self.connectRb == token and not IsNullOrDestroyed(token) and not IsNullOrDestroyed(self.joint) and self.joint.connectedBody == token and not IsNullOrRecycled(self.pu) end\nfunction forceSpell:CleanupForceRuntime()"
+      },
+      {
+        "find": "    self.joint.connectedAnchor = connectAnchor\n        \n    pu:OnAttachBuild(self.hand.physicsHand, self.joint, self.dragRB)",
+        "replace": "    self.joint.connectedAnchor = connectAnchor\n        \n    pu:OnAttachBuild(self.hand.physicsHand, self.joint, self.dragRB)\n    btOnce(self, 'active', self.connectRb, true, btEmit, btValid)"
+      },
+      {
+        "find": "    self.joint.connectedAnchor = self.dragRB.transform:InverseTransformPoint(point)--UE.Vector3.zero\n        \n    pu:OnAttachBuild(self.hand.physicsHand, self.joint, self.dragRB)",
+        "replace": "    self.joint.connectedAnchor = self.dragRB.transform:InverseTransformPoint(point)--UE.Vector3.zero\n        \n    pu:OnAttachBuild(self.hand.physicsHand, self.joint, self.dragRB)\n    btOnce(self, 'active', self.connectRb, true, btEmit, btValid)"
+      },
+      {
+        "find": "function forceSpell:BreakConnect()",
+        "replace": "function forceSpell:BreakConnect()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function forceSpell:UnSlotSpell(s)",
+        "replace": "function forceSpell:UnSlotSpell(s)\n    btEnd(self, 'active')"
+      }
+    ]
+  },
+  {
+    "module": "SpellForceGrabScript",
+    "sha256": "7777ae09f5d8e11c0dbbee35db5bc077bfa11ef1b6293ca881ceda6bbfc96afa",
+    "edits": [
+      {
+        "find": "function SpellForceGrab:Awake()",
+        "replace": "local function btEmit(self) btReport(self, 'SpellCast') end\nlocal function btValid(self, token) return self.target == token and not IsNullOrDestroyed(token) and not IsNullOrDestroyed(token.bone) end\nfunction SpellForceGrab:Awake()"
+      },
+      {
+        "find": "    self:AddCharacterListener(self.target)",
+        "replace": "    self:AddCharacterListener(self.target)\n    btOnce(self, 'active', self.target, true, btEmit, btValid)"
+      },
+      {
+        "find": "function SpellForceGrab:StopGrab()",
+        "replace": "function SpellForceGrab:StopGrab()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function SpellForceGrab:UnSlotSpell(slot)",
+        "replace": "function SpellForceGrab:UnSlotSpell(slot)\n    btEnd(self, 'active')"
+      }
+    ]
+  },
+  {
+    "module": "SpellForceGraspScript",
+    "sha256": "4dc2508d045207422da9d6904b835535641ca517c2c28d5ca48493a01b29f203",
+    "edits": [
+      {
+        "find": "function spellForceGrasp:Awake()",
+        "replace": "local function btEmit(self) btReport(self, 'SpellCast') end\nlocal function btValid(self, token) return self.target == token and not IsNullOrDestroyed(token) and not IsNullOrDestroyed(token.bone) end\nfunction spellForceGrasp:Awake()"
+      },
+      {
+        "find": "    self:AddCharacterListener(self.target)",
+        "replace": "    self:AddCharacterListener(self.target)\n    btOnce(self, 'active', self.target, true, btEmit, btValid)"
+      },
+      {
+        "find": "function spellForceGrasp:StopGrab()",
+        "replace": "function spellForceGrasp:StopGrab()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "            self:UpdateGrabEffect(mu.rbTrans.position, hand)",
+        "replace": "            self:UpdateGrabEffect(mu.rbTrans.position, hand)\n            if self.isGrabFc and CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then btOnce(self, 'active', self.target, true, btEmit, btValid) end"
+      },
+      {
+        "find": "function spellForceGrasp:UnSlotSpell(slot)",
+        "replace": "function spellForceGrasp:UnSlotSpell(slot)\n    btEnd(self, 'active')"
+      }
+    ]
+  },
+  {
+    "module": "SpellDrivingSwordScript",
+    "sha256": "0829fe34da03aab166f9db48368c365fb3b009899b4813d2adc5017044c7784f",
+    "edits": [
+      {
+        "find": "        self:PlaySwitchStateEffect()",
+        "replace": "        self:PlaySwitchStateEffect()\n        if state ~= self.state_attack then btReport(self, 'SpellCast') end"
+      },
+      {
+        "find": "            self.state = self.state_attack",
+        "replace": "            self.state = self.state_attack\n            self.btTgAttackPending = true"
+      },
+      {
+        "find": "function SpellDrivingSword:Attack()",
+        "replace": "local function btSwordLaunched(self)\n    if self.btTgAttackPending then\n        self.btTgAttackPending = nil\n        btReport(self, 'SpellCast')\n    end\nend\n\nfunction SpellDrivingSword:Attack()"
+      },
+      {
+        "find": "    self.joint.anchor = targetPos\n    \n    local targetRot = self.attackRot",
+        "replace": "    self.joint.anchor = targetPos\n    btSwordLaunched(self)\n    \n    local targetRot = self.attackRot"
+      },
+      {
+        "find": "function SpellDrivingSword:NetworkAttack()\n    if not self:IsExistSword() then\n        return\n    end",
+        "replace": "function SpellDrivingSword:NetworkAttack()\n    if not self:IsExistSword() then\n        return\n    end\n    btSwordLaunched(self)"
+      },
+      {
+        "find": "function SpellDrivingSword:EndAttack()",
+        "replace": "function SpellDrivingSword:EndAttack()\n    self.btTgAttackPending = nil"
+      }
+    ]
+  },
+  {
+    "module": "SpellDartScript",
+    "sha256": "2b7b732513eab33bbfff372e47238e6b51c836edffd407a18197c533f4174b6c",
+    "edits": [
+      {
+        "find": "        ib:AddForce(vel.normalized * self.intensity + vel * 0.3, UE.ForceMode.VelocityChange)",
+        "replace": "        ib:AddForce(vel.normalized * self.intensity + vel * 0.3, UE.ForceMode.VelocityChange)\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "    netIb.ib:SetKinematic(false)",
+        "replace": "    netIb.ib:SetKinematic(false)\n    if CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then btReport(self, 'SpellCast') end"
+      }
+    ]
+  },
+  {
+    "module": "SpellSummonScript",
+    "sha256": "59b760f0168e94ef51e00ec9c4eee2a8c3e33fab02169409f7147d41fdc1e473",
+    "edits": [
+      {
+        "find": "    ib.rb.useGravity = true",
+        "replace": "    ib.rb.useGravity = true\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "HookArmguardScript",
+    "sha256": "1ec8f8493af379d486c5a2a37549c5ed9eddd5d9cf3d8df100076149301fbd19",
+    "edits": [
+      {
+        "find": "    self.arrow.needRecenter = true",
+        "replace": "    self.arrow.needRecenter = true\n    btReport(self, 'SpellCast')"
+      }
+    ]
+  },
+  {
+    "module": "SpellWildCallingScript",
+    "sha256": "b7141f351df0d94738c5d4e0283f0e7f3af78ec41a74c5a6b1a90a8e36d2a5ae",
+    "edits": [
+      {
+        "find": "function SpellWildCalling:OnAwake()",
+        "replace": "local function btEmit(self, hand) btHandPulse(self, hand, 'WeaponSkillActivate') end\nfunction SpellWildCalling:OnAwake()"
+      },
+      {
+        "find": "    return self.host:TransformToBear()",
+        "replace": "    local btSucceeded = self.host:TransformToBear()\n    if btSucceeded then btReport(self, 'SpellCast') end\n    return btSucceeded"
+      },
+      {
+        "find": "    return self.host:SummonBearMount()",
+        "replace": "    local btSucceeded = self.host:SummonBearMount()\n    if btSucceeded then btReport(self, 'SpellCast') end\n    return btSucceeded"
+      },
+      {
+        "find": "    return self.host:ExitBearMount()",
+        "replace": "    local btSucceeded = self.host:ExitBearMount()\n    if btSucceeded then btReport(self, 'SpellCast') end\n    return btSucceeded"
+      },
+      {
+        "find": "    return self.host:ExitBeastForm()",
+        "replace": "    local btSucceeded = self.host:ExitBeastForm()\n    if btSucceeded then btReport(self, 'SpellCast') end\n    return btSucceeded"
+      },
+      {
+        "find": "                triggeringHand:HapticPulse(0.5)",
+        "replace": "                triggeringHand:HapticPulse(0.5)\n                btControllerPulse(self, triggeringHand, 'SpellWildCalling', btEmit, 0)"
+      },
+      {
+        "find": "function SpellWildCalling:StopSingleHandCharge(resetCastMode)",
+        "replace": "function SpellWildCalling:StopSingleHandCharge(resetCastMode)\n    btEndController(self, 'SpellWildCalling')"
+      },
+      {
+        "find": "function SpellWildCalling:UnSlotSpell(slot)",
+        "replace": "function SpellWildCalling:UnSlotSpell(slot)\n    btEndController(self, 'SpellWildCalling')"
+      }
+    ]
+  },
+  {
+    "module": "SpellThunderScript",
+    "sha256": "92afd7d3c117e4d24b9afa1627c5d3076414b4d6c2a4c6be2764382972716e03",
+    "edits": [
+      {
+        "find": "function spellThunder:SpawnSpellOnHand(flyObjName, createTrans)",
+        "replace": "local function btEmit(self) btReport(self, 'SpellCast') end\nlocal function btValid(self, token) return self.eo == token and self.btTgChargeOrigin == token and not IsNullOrDestroyed(token) and self.btTgBoltRangeOK == true and self.btTgLiveLightning == true and self.btTgBoltDeadline and UE.Time.time <= self.btTgBoltDeadline end\nfunction spellThunder:SpawnSpellOnHand(flyObjName, createTrans)"
+      },
+      {
+        "find": "    \n    \n    if fo then\n        fo.trans.localScale = UE.Vector3.one\n        self.ignoreCols[fo.col] = true\n    end",
+        "replace": "    \n    \n    if fo then\n        fo.trans.localScale = UE.Vector3.one\n        self.ignoreCols[fo.col] = true\n    end\n    if fo then btReport(self, 'SpellCast') end"
+      },
+      {
+        "find": "        fo.trans.localScale = UE.Vector3.one\n        self.ignoreCols[fo.col] = true\n    end\nend\n\n\n--[[\n    Electrically Conductive",
+        "replace": "        fo.trans.localScale = UE.Vector3.one\n        self.ignoreCols[fo.col] = true\n        btReport(self, 'SpellCast')\n    end\nend\n\n\n--[[\n    Electrically Conductive"
+      },
+      {
+        "find": "    if UE.Time.time < self.lastEndTime then\n        return false\n    end",
+        "replace": "    if UE.Time.time < self.lastEndTime then\n        return false\n    end\n    self.btTgLiveLightning = false"
+      },
+      {
+        "find": "                self.ignoreCols[fo.col] = true",
+        "replace": "                self.ignoreCols[fo.col] = true\n                if eo and self.eo == eo and self.btTgBoltRangeOK then\n                    self.btTgLiveLightning = true\n                    self.btTgBoltDeadline = UE.Time.time + self.maxInterval\n                    btOnce(self, 'active', eo, true, btEmit, btValid)\n                end"
+      },
+      {
+        "find": "            tb:SetOrigin(self.eo)",
+        "replace": "            tb:SetOrigin(self.eo)\n            if self.btTgBoltRangeOK then\n                self.btTgLiveLightning = true\n                self.btTgBoltDeadline = UE.Time.time + self.maxInterval\n                btOnce(self, 'active', self.eo, true, btEmit, btValid)\n            end"
+      },
+      {
+        "find": "function spellThunder:StartCharge()",
+        "replace": "function spellThunder:StartCharge()\n    btEnd(self, 'active')\n    self.btTgLiveLightning, self.btTgBoltDeadline, self.btTgChargeOrigin, self.btTgBoltRangeOK = false, nil, nil, false"
+      },
+      {
+        "find": "function spellThunder:CloseSkill()",
+        "replace": "function spellThunder:CloseSkill()\n    btEnd(self, 'active')\n    self.btTgLiveLightning, self.btTgBoltDeadline, self.btTgChargeOrigin, self.btTgBoltRangeOK = false, nil, nil, false"
+      },
+      {
+        "find": "                    self.eo = self:OnChargeEffect(slotHand, otherHand)",
+        "replace": "                    self.eo = self:OnChargeEffect(slotHand, otherHand)\n                    self.btTgChargeOrigin = self.eo"
+      },
+      {
+        "find": "                self:UpdateChargeEffect(self.eo, hIdx, hangPos, actualValue)",
+        "replace": "                self:UpdateChargeEffect(self.eo, hIdx, hangPos, actualValue)\n                self.btTgBoltRangeOK = actualValue > minScale and actualValue < 1\n                if not self.btTgBoltRangeOK and self.btTgLiveLightning then\n                    self.btTgLiveLightning, self.btTgBoltDeadline = false, nil\n                end"
+      }
+    ]
+  },
+  {
+    "module": "SpellSpearReturn",
+    "sha256": "2eb4ac40c3f3e69bbfcb132db26204b510262688e094500c6128c8948b2f4bdc",
+    "edits": [
+      {
+        "find": "    self.currentSpear = spearReturn\n    \n    self.host:CloseSkill()",
+        "replace": "    self.currentSpear = spearReturn\n    \n    self.host:CloseSkill()\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "    self.currentSpear = spear\n    GetNetworkIBState(self):ServerInitSpear(netId, requestId, hand.transform.position, hand.transform.rotation)",
+        "replace": "    self.currentSpear = spear\n    GetNetworkIBState(self):ServerInitSpear(netId, requestId, hand.transform.position, hand.transform.rotation)\n    btReport(self, 'SpellCast')"
+      },
+      {
+        "find": "            self.currentSpear = spearReturn",
+        "replace": "            self.currentSpear = spearReturn\n    if CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then btReport(self, 'SpellCast') end"
+      },
+      {
+        "find": "    self.currentSpear = spearReturn\nend\n\nfunction SpellSpearReturn:NetworkRemindNoMana()",
+        "replace": "    self.currentSpear = spearReturn\n    if CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then btReport(self, 'SpellCast') end\nend\n\nfunction SpellSpearReturn:NetworkRemindNoMana()"
+      }
+    ]
+  },
+  {
+    "module": "WandFireScript",
+    "sha256": "2046AF7D24B0EE4684B403CF534E1833E5AB94C6148378EFA3BD0C336ED75A3E",
+    "edits": [
+      {
+        "find": "function WandFire:IsValidSoundInfo(soundInfo)",
+        "replace": "local function btEmit(self) btReport(self, 'WandCast') end\nlocal function btValid(self, token) return self:IsPlayFireContextValid(token) and token.isActiveAndEnabled and token.trans.parent == self.shootPosition end\nfunction WandFire:IsValidSoundInfo(soundInfo)"
+      },
+      {
+        "find": "    ,0, slowTime, flyTime - slowTime)",
+        "replace": "    ,0, slowTime, flyTime - slowTime)\n    if flyTime > 0 then btOnce(self, 'active', fire, false, btEmit, btValid) end"
+      },
+      {
+        "find": "function WandFire:OnGrab(a, g)",
+        "replace": "function WandFire:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      },
+      {
+        "find": "function WandFire:ResetState()",
+        "replace": "function WandFire:ResetState()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function WandFire:OnSlot(slot, t)",
+        "replace": "function WandFire:OnSlot(slot, t)\n    if t then btEnd(self, 'active') end"
+      }
+    ]
+  },
+  {
+    "module": "WandMeteoriteScript",
+    "sha256": "744A1C8B10B587C59846CEB62AB85DAAFA9D145F6E5B89CD45F27A6AD3D13F59",
+    "edits": [
+      {
+        "find": "function WandMeteorite:DoThrowMeteorite(dir, needForce)",
+        "replace": "function WandMeteorite:DoThrowMeteorite(dir, needForce)\n    local btLaunched = false"
+      },
+      {
+        "find": "self.foInfoList[i].fo:AddForce(force, UE.ForceMode.VelocityChange)",
+        "replace": "self.foInfoList[i].fo:AddForce(force, UE.ForceMode.VelocityChange)\n                btLaunched = true"
+      },
+      {
+        "find": "    self.foInfoList = nil",
+        "replace": "    self.foInfoList = nil\n    if btLaunched then btReport(self, 'WandCast') end"
+      }
+    ]
+  },
+  {
+    "module": "WandSummonScript",
+    "sha256": "44E6ED600829F3935BCA4C441E224EF9336B0BE27496A32C502DB12A32564E35",
+    "edits": [
+      {
+        "find": "    else\n        scp:OnSpawn()\n    end\nend",
+        "replace": "    else\n        scp:OnSpawn()\n    end\n    btReport(self, 'WandCast')\nend"
+      }
+    ]
+  },
+  {
+    "module": "GunBladeScript",
+    "sha256": "D89648410C565B8C9A78F7DB58DC6531FA1578702844B34E34B27A7F192DDF07",
+    "edits": [
+      {
+        "find": "function GunBlade:UpdateSkill()",
+        "replace": "function GunBlade:UpdateSkill()\n    local btShotReported = false"
+      },
+      {
+        "find": "local bullet = self:PlayShootAction(self[\"shootPosition\" .. i],i, self.isStab and self.isEnhance)",
+        "replace": "local bullet = self:PlayShootAction(self[\"shootPosition\" .. i],i, self.isStab and self.isEnhance)\n                    if not btShotReported and not IsNullOrDestroyed(bullet) then\n                        btShotReported = true\n                        btReport(self, 'ShotgunFire')\n                    end"
+      }
+    ]
+  },
+  {
+    "module": "BowBaseScript",
+    "sha256": "5A0897CB90412088C9A57BF9F46955404C70E4CF8095B5D03AA2E87CF253D007",
+    "edits": [
+      {
+        "find": "function BowBase:OnRelease(attach,shootFactor)",
+        "replace": "function BowBase:OnRelease(attach,shootFactor)\n    self.__btReleaseReported = false"
+      },
+      {
+        "find": "        self:WeaponDrop(weapon)",
+        "replace": "        self:WeaponDrop(weapon)\n        if not self.__btReleaseReported then self.__btReleaseReported = true; btReport(self, 'BowFire') end"
+      },
+      {
+        "find": "        self:ShootArrow(arrow)",
+        "replace": "        self:ShootArrow(arrow)\n        if not self.__btReleaseReported then self.__btReleaseReported = true; btReport(self, 'BowFire') end"
+      }
+    ]
+  },
+  {
+    "module": "BowRepeatingScript",
+    "sha256": "8A97C25041B68BD463B3873EE04B1E46DFBC534F7A3FED9D60CB6547AECB96EB",
+    "edits": [
+      {
+        "find": "            self:WeaponDrop(putedWeapon[i])",
+        "replace": "            self:WeaponDrop(putedWeapon[i])\n            if not self.__btReleaseReported then self.__btReleaseReported = true; btReport(self, 'BowFire') end"
+      },
+      {
+        "find": "                self:ShootArrow(putedArrow[i])",
+        "replace": "                self:ShootArrow(putedArrow[i])\n                if not self.__btReleaseReported then self.__btReleaseReported = true; btReport(self, 'BowFire') end"
+      }
+    ]
+  },
+  {
+    "module": "CrossBowBaseScript",
+    "sha256": "06B28ECD17927CA8B048BFAA8B8431344CFBB77D1499349EBD941107DA795501",
+    "edits": [
+      {
+        "find": "    TryAerialStayByInteract(self.host.interact)",
+        "replace": "    TryAerialStayByInteract(self.host.interact)\n    btReport(self, 'CrossbowLaunch')"
+      },
+      {
+        "find": "    self.puller:OnGrab(attach,t)",
+        "replace": "    if not t then btReleasePull(self.puller, attach) end\n    self.puller:OnGrab(attach,t)"
+      }
+    ]
+  },
+  {
+    "module": "CrossBowConnectScript",
+    "sha256": "37406E96BC02C151427EC4FCE919C113A852F4DE219D2854380FB091115153C8",
+    "edits": [
+      {
+        "find": "    TryAerialStayByInteract(self.host.interact)",
+        "replace": "    TryAerialStayByInteract(self.host.interact)\n    btReport(self, 'CrossbowLaunch')"
+      }
+    ]
+  },
+  {
+    "module": "FlyingBroomScript",
+    "sha256": "355fc0568e53b6e5081d88675bafa805b73ad82077c2f5eda94494de038d6406",
+    "edits": [
+      {
+        "find": "function FlyingBroom:OnGrab(a, g)",
+        "replace": "local function btEmit(self) btSustainReport(self, 'ItemUse') end\nlocal function btValid(self, token) return self.isPush and self.isFlying and self.curSpeed > 0 and self.character == token end\nfunction FlyingBroom:OnGrab(a, g)"
+      },
+      {
+        "find": "            self.character:SetDragPower(self.curDrag)",
+        "replace": "            self.character:SetDragPower(self.curDrag)\n            if self.isPush and self.curSpeed > 0 then btObserve(self, 'active', self.character, false, btEmit, btValid) end"
+      },
+      {
+        "find": "function FlyingBroom:CloseSkill()",
+        "replace": "function FlyingBroom:CloseSkill()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function FlyingBroom:StopFlyingUpdate()",
+        "replace": "function FlyingBroom:StopFlyingUpdate()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function FlyingBroom:OnGrab(a, g)",
+        "replace": "function FlyingBroom:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      }
+    ]
+  },
+  {
+    "module": "WhipSwordScript",
+    "sha256": "c3ebe9bb7b515d59c47a34b0a2f77d5fc1d14c05ed1316e7a83dc9756bed462e",
+    "edits": [
+      {
+        "find": "    self:ChangeMode()",
+        "replace": "    self:ChangeMode()\n    btReport(self, 'WeaponSkillRelease')"
+      }
+    ]
+  },
+  {
+    "module": "BowTransformScript",
+    "sha256": "78f5f1b03ee6a606eb276ce439e3c9d2da2811c3961a3039e2c1ca4704be3d75",
+    "edits": [
+      {
+        "find": "    self.isTransform = not self.isTransform",
+        "replace": "    self.isTransform = not self.isTransform\n    if self.btTgLastBowMode ~= self.isTransform then\n        self.btTgLastBowMode = self.isTransform\n        btReport(self, 'WeaponSkillRelease')\n    end"
+      }
+    ]
+  },
+  {
+    "module": "ElectricSawScript",
+    "sha256": "78042ca1d025c149dede2f66908e9e447d2b6960a7d3c9c2ee800b4fd78a9495",
+    "edits": [
+      {
+        "find": "function electricSaw:Start()",
+        "replace": "local function btEmit(self, hand) btHandPulse(self, hand, 'WeaponSkillRelease') end\nlocal function btValid(self, hand) return self.btTgSawRunning and self.onGrab and self.ph == hand end\nfunction electricSaw:Start()"
+      },
+      {
+        "find": "function electricSaw:OpenSkill()",
+        "replace": "function electricSaw:OpenSkill()\n    btEndController(self, 'ElectricSaw')\n    self.btTgSawRunning = true"
+      },
+      {
+        "find": "        self.ph:HapticPulse(self.player.skillOpenHapticCurve, 0.22, UE.Random.Range(0.8, 1))",
+        "replace": "        self.ph:HapticPulse(self.player.skillOpenHapticCurve, 0.22, UE.Random.Range(0.8, 1))\n        btControllerPulse(self, self.ph, 'ElectricSaw', btEmit, 0.22, btValid)"
+      },
+      {
+        "find": "function electricSaw:CloseSkill()",
+        "replace": "function electricSaw:CloseSkill()\n    self.btTgSawRunning = false\n    btEndController(self, 'ElectricSaw')"
+      },
+      {
+        "find": "function electricSaw:UnGrabEquipment()",
+        "replace": "function electricSaw:UnGrabEquipment()\n    self.btTgSawRunning = false\n    btEndController(self, 'ElectricSaw')"
+      },
+      {
+        "find": "function electricSaw:Destroy()",
+        "replace": "function electricSaw:Destroy()\n    self.btTgSawRunning = false\n    btEndController(self, 'ElectricSaw')"
+      }
+    ]
+  },
+  {
+    "module": "SwordFlamingScript",
+    "sha256": "29f457f2fc8eaa98e5891a953ce433f34aef9f515544287c3775de604926e936",
+    "edits": [
+      {
+        "find": "function SwordFlaming:Start()",
+        "replace": "local function btEmit(self) btReport(self, 'WeaponSkillRelease') end\nlocal function btValid(self, token) return self.isBurning end\nfunction SwordFlaming:Start()"
+      },
+      {
+        "find": "    self:StartBurning()",
+        "replace": "    self:StartBurning()\n    btOnce(self, 'active', self, false, btEmit, btValid)"
+      },
+      {
+        "find": "function SwordFlaming:CloseSkill()",
+        "replace": "function SwordFlaming:CloseSkill()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function SwordFlaming:StopBurning()",
+        "replace": "function SwordFlaming:StopBurning()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function SwordFlaming:OnGrab(a, g)",
+        "replace": "function SwordFlaming:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      }
+    ]
+  },
+  {
+    "module": "SwordSlashScript",
+    "sha256": "55e30fb5a607e9d5dd087eca0cbaf5653b0db7153c36183f97c120fc118cb593",
+    "edits": [
+      {
+        "find": "        slash.trans.rotation = UE.Quaternion.LookRotation(self.slashDir, self.slashUp)",
+        "replace": "        slash.trans.rotation = UE.Quaternion.LookRotation(self.slashDir, self.slashUp)\n        btReport(self, 'WeaponSkillRelease')"
+      }
+    ]
+  },
+  {
+    "module": "SwordBlueFlameScript",
+    "sha256": "6f399c239548ece2e7a7ed729701afd95d378cbb493a91f36d24feb9d994548f",
+    "edits": [
+      {
+        "find": "function SwordBlueFlame:Start()",
+        "replace": "local function btEmit(self) btReport(self, 'WeaponSkillActivate') end\nlocal function btValid(self, token) return self.isBurning and not IsNullOrDestroyed(self.fireEo) end\nfunction SwordBlueFlame:Start()"
+      },
+      {
+        "find": "function SwordBlueFlame:OpenSkill()",
+        "replace": "function SwordBlueFlame:OpenSkill()\n    self.btTgSwingReported = nil\n    self.btTgSwingDirection = nil"
+      },
+      {
+        "find": "    if speedMag > self.swingSpeed then",
+        "replace": "    if speedMag <= self.swingSpeed then self.btTgSwingReported = nil; self.btTgSwingDirection = nil end\n    if speedMag > self.swingSpeed then"
+      },
+      {
+        "find": "        self.lastRecordTime = UE.Time.unscaledTime",
+        "replace": "        local btDirection = vel.normalized\n        if self.btTgSwingDirection and UE.Vector3.Dot(self.btTgSwingDirection, btDirection) < 0 then\n            self.btTgSwingReported = nil\n        end\n        self.btTgSwingDirection = btDirection\n        self.lastRecordTime = UE.Time.unscaledTime"
+      },
+      {
+        "find": "        slash.trans.rotation = UE.Quaternion.LookRotation(self.slashDir, self.slashUp)",
+        "replace": "        slash.trans.rotation = UE.Quaternion.LookRotation(self.slashDir, self.slashUp)\n        if not self.btTgSwingReported then\n            self.btTgSwingReported = true\n            btReport(self, 'WeaponSkillRelease')\n        end"
+      },
+      {
+        "find": "            self.host:NetworkCreateFlyObj(self.lavaBallName, self.lastLeavePos, dir, -1, nil, self.spawnStates)",
+        "replace": "            local btLava = self.host:NetworkCreateFlyObj(self.lavaBallName, self.lastLeavePos, dir, -1, nil, self.spawnStates)\n            if btLava then btReport(self, 'WeaponSkillRelease') end"
+      },
+      {
+        "find": "        self:IgnoreWithOwnerForAWhile(fo)",
+        "replace": "        self:IgnoreWithOwnerForAWhile(fo)\n        if fo then btReport(self, 'WeaponSkillRelease') end"
+      },
+      {
+        "find": "    self:StartBurning()",
+        "replace": "    self:StartBurning()\n    btOnce(self, 'active', self, false, btEmit, btValid)"
+      },
+      {
+        "find": "function SwordBlueFlame:StopBurning()",
+        "replace": "function SwordBlueFlame:StopBurning()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function SwordBlueFlame:OnGrab(a, g)",
+        "replace": "function SwordBlueFlame:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      }
+    ]
+  },
+  {
+    "module": "SpearIceScript",
+    "sha256": "a2b9a40dd514396aaa19b3cf6db60127ae7f4dfef1a4113f477fa7329579119d",
+    "edits": [
+      {
+        "find": "function SpearIce:SpawnIceSpike(pos)",
+        "replace": "function SpearIce:SpawnIceSpike(pos)\n    local btCastReported = false"
+      },
+      {
+        "find": "        self.host:CreateFlyObj(self.flyObjName, spawnPos, pos - spawnPos)",
+        "replace": "        local btSpike = self.host:CreateFlyObj(self.flyObjName, spawnPos, pos - spawnPos)\n        if btSpike and not btCastReported then\n            btCastReported = true\n            btReport(self, 'WandCast')\n        end"
+      }
+    ]
+  },
+  {
+    "module": "IronFistScript",
+    "sha256": "8f6e7ad0554112969c708095575a3673875acada28799df256ab423549874ff7",
+    "edits": [
+      {
+        "find": "    self.character:SetFootGliding(true)",
+        "replace": "    self.character:SetFootGliding(true)\n    btReport(self, 'WeaponSkillRelease')"
+      }
+    ]
+  },
+  {
+    "module": "DoublebladeScript",
+    "sha256": "230a24f7ccedd3ba9c24fee1f7209c409a48b3f2db331a64fce509a65d415dc4",
+    "edits": [
+      {
+        "find": "    self:StartWithDelay(self.lastSpawnTime)",
+        "replace": "    self:StartWithDelay(self.lastSpawnTime)\n    btReport(self, 'WeaponSkillRelease')"
+      }
+    ]
+  },
+  {
+    "module": "HammerBlasterScript",
+    "sha256": "ac845ad93a2d9fae60482e979c30630f38a2103a87d387a64aedaeb23761e628",
+    "edits": [
+      {
+        "find": "    table.remove(list, 1)",
+        "replace": "    table.remove(list, 1)\n    if fo then btReport(self, 'WeaponSkillRelease') end"
+      }
+    ]
+  },
+  {
+    "module": "GuitarBaseScript",
+    "sha256": "610d5b88291a56a8d5bd213fa97b007c6f145e9f12dca41ff3a04c5f82db36c6",
+    "edits": [
+      {
+        "find": "    self.host.interact:CostDurability()",
+        "replace": "    self.host.interact:CostDurability()\n    if flyObjScript then btReport(self, 'WeaponSkillRelease') end"
+      }
+    ]
+  },
+  {
+    "module": "GuitarTargetScript",
+    "sha256": "a220223e7535bbd32c2625fa3a79a12ebe53c868b77b2ad8b50530481fce8658",
+    "edits": [
+      {
+        "find": "    fo:AddForce(vel.normalized * UE.Random.Range(1  , self.maxFloatSpeed))\n    \n    table.insert(self.trackingBallList, lua)",
+        "replace": "    fo:AddForce(vel.normalized * UE.Random.Range(1  , self.maxFloatSpeed))\n    \n    table.insert(self.trackingBallList, lua)\n    if CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then btReport(self, 'WeaponSkillRelease') end"
+      },
+      {
+        "find": "    if fo then\n        TryAerialStayByInteract(self.host.interact)",
+        "replace": "    if fo then\n        TryAerialStayByInteract(self.host.interact)\n        if CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then btReport(self, 'WeaponSkillRelease') end"
+      }
+    ]
+  },
+  {
+    "module": "ShieldHarryPairScript",
+    "sha256": "5082687a92caf45157249c041e8beb8b1e33b0d3314b73325b7181a2e8a01e80",
+    "edits": [
+      {
+        "find": "function ShieldHarryPair:OnGrab(attach, isGrabbed)",
+        "replace": "local function btEmit(self) btReport(self, 'WeaponSkillActivate') end\nlocal function btValid(self, token) return not IsNullOrDestroyed(token) and self.targetRb == token and not IsNullOrDestroyed(self.joint) and self.joint.connectedBody == token end\nfunction ShieldHarryPair:OnGrab(attach, isGrabbed)"
+      },
+      {
+        "find": "    if not fo or IsNullOrDestroyed(fo) then",
+        "replace": "    if fo and not IsNullOrDestroyed(fo) then btReport(self, 'WeaponSkillRelease') end\n    if not fo or IsNullOrDestroyed(fo) then"
+      },
+      {
+        "find": "        tb:InitState(false, self)\n    end\nend\n",
+        "replace": "        tb:InitState(false, self)\n    end\n    if (fo_l and not IsNullOrDestroyed(fo_l)) or (fo_r and not IsNullOrDestroyed(fo_r)) then btReport(self, 'WeaponSkillRelease') end\nend\n"
+      },
+      {
+        "find": "    self:AddRecoil(trans, intensity)",
+        "replace": "    self:AddRecoil(trans, intensity)\n    if CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline and (intensity < 4 or not self.btTgLastDoubleEye or UE.Time.unscaledTime - self.btTgLastDoubleEye > 0.15) then\n        if intensity >= 4 then self.btTgLastDoubleEye = UE.Time.unscaledTime end\n        btReport(self, 'WeaponSkillRelease')\n    end"
+      },
+      {
+        "find": "    self.targetPu = pu",
+        "replace": "    self.targetPu = pu\n    btOnce(self, 'active', rb, false, btEmit, btValid)"
+      },
+      {
+        "find": "function ShieldHarryPair:StopBite()",
+        "replace": "function ShieldHarryPair:StopBite()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function ShieldHarryPair:ClientStopBite()",
+        "replace": "function ShieldHarryPair:ClientStopBite()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function ShieldHarryPair:ResetJoint()",
+        "replace": "function ShieldHarryPair:ResetJoint()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function ShieldHarryPair:OnGrab(attach, isGrabbed)",
+        "replace": "function ShieldHarryPair:OnGrab(attach, isGrabbed)\n    if not isGrabbed then btRelease(self, attach) end"
+      }
+    ]
+  },
+  {
+    "module": "ShieldRetaliationScript",
+    "sha256": "67fa48283894ed9ce0079c58e99fa4b5ce6108d5cbab315da8de72a7a112a45e",
+    "edits": [
+      {
+        "find": "    self.hand:HapticPulse(self.hand.character.skillOpenHapticCurve, 0.3, 0.5)",
+        "replace": "    self.hand:HapticPulse(self.hand.character.skillOpenHapticCurve, 0.3, 0.5)\n    btReport(self, 'WeaponSkillRelease')"
+      }
+    ]
+  },
+  {
+    "module": "ShieldReboundScript",
+    "sha256": "b9bf0a07e9ddaf1527436423685814746c86b12a953f8ebfc464c8aac21a559e",
+    "edits": [
+      {
+        "find": "    self.list[pu.col] = pu.col",
+        "replace": "    if not self.list[pu.col] then\n        local self = {host = {interact = self.ib}}\n        btReport(self, 'WeaponSkillRelease')\n    end\n    self.list[pu.col] = pu.col"
+      }
+    ]
+  },
+  {
+    "module": "GoldenCudgelScript",
+    "sha256": "5dd2bae2aa955ba146e3dd01e3be43607b92dff8150ab6ff1185838d0403b971",
+    "edits": [
+      {
+        "find": "function GoldenCudgel:Awake()",
+        "replace": "local function btStretchSide(hand)\n    local hands = hand.character.hands\n    if hands[0] == hand then return 'rightStretch' end\n    if hands[1] == hand then return 'leftStretch' end\nend\nlocal function btEmitStretch(self, hand)\n    local side = btStretchSide(hand)\n    local routes = rawget(_G, '__BattleTalentTrueGear_Report_v1')\n    if side == 'rightStretch' then routes.__rightStretch(self.host.interact)\n    elseif side == 'leftStretch' then routes.__leftStretch(self.host.interact) end\nend\nlocal function btValidStretch(self, hand)\n    local side = btStretchSide(hand)\n    return self.isOpenSkill and side ~= nil and self[side] == hand\nend\nlocal function btGrew(self, hand)\n    if not hand then return end\n    pcall(function()\n        if not btSourceHand(self.host.interact, false, hand) then return end\n        local side = btStretchSide(hand)\n        if not side then return end\n        self[side] = hand\n        btOnce(self, side, hand, false, btEmitStretch, btValidStretch, hand)\n    end)\nend\nlocal function btStopStretch(self, attach)\n    for _, side in ipairs({'leftStretch','rightStretch'}) do\n        local state = self.btTgContinuous and self.btTgContinuous[side]\n        if state and (not attach or state.hand == attach.attachedHand or state.hand.attachTo == attach\n            or not btSourceHand(self.host.interact, false, state.hand)) then\n            self[side] = nil\n            btEnd(self, side)\n        end\n    end\nend\nfunction GoldenCudgel:Awake()"
+      },
+      {
+        "find": "    self.deformActId = CL.Scheduler.Create(self.trans,\n        function(sche, t, s)",
+        "replace": "    self.deformActId = CL.Scheduler.Create(self.trans,\n        function(sche, t, s)\n            local btPrimaryForward, btSecondaryForward\n            self.leftStretch, self.rightStretch = nil, nil"
+      },
+      {
+        "find": "            if not IsNullOrDestroyed(ph) and (ph:IsTriggering() or self.pressList[ph]) and self.isOpenSkill and openable then\n                if not self:IsGrabForwardPart(ph) then\n                    if not self.isStretchForward then\n                        self.fwdHitLimit = 1\n                    end\n                    isStretchForward = true\n                else\n                    if not self.isStretchBack then\n                        self.backHitLimit = 1\n                    end\n                    isStretchBack = true",
+        "replace": "            if not IsNullOrDestroyed(ph) and (ph:IsTriggering() or self.pressList[ph]) and self.isOpenSkill and openable then\n                if not self:IsGrabForwardPart(ph) then\n                    if not self.isStretchForward then\n                        self.fwdHitLimit = 1\n                    end\n                    btPrimaryForward = true\n                    isStretchForward = true\n                else\n                    if not self.isStretchBack then\n                        self.backHitLimit = 1\n                    end\n                    btPrimaryForward = false\n                    isStretchBack = true"
+      },
+      {
+        "find": "            if not IsNullOrDestroyed(oh) and (oh:IsTriggering() or self.pressList[oh]) and self.isOpenSkill and openable then\n                if not self:IsGrabForwardPart(oh) then\n                    if not self.isStretchForward then\n                        self.fwdHitLimit = 1\n                    end\n                    isStretchForward = true\n                else\n                    if not self.isStretchBack then\n                        self.backHitLimit = 1\n                    end\n                    isStretchBack = true",
+        "replace": "            if not IsNullOrDestroyed(oh) and (oh:IsTriggering() or self.pressList[oh]) and self.isOpenSkill and openable then\n                if not self:IsGrabForwardPart(oh) then\n                    if not self.isStretchForward then\n                        self.fwdHitLimit = 1\n                    end\n                    btSecondaryForward = true\n                    isStretchForward = true\n                else\n                    if not self.isStretchBack then\n                        self.backHitLimit = 1\n                    end\n                    btSecondaryForward = false\n                    isStretchBack = true"
+      },
+      {
+        "find": "self:Elongating(true, forwardEnterLen == 0 and not isHit)",
+        "replace": "self:Elongating(true, forwardEnterLen == 0 and not isHit, btPrimaryForward == true and ph, btSecondaryForward == true and oh)"
+      },
+      {
+        "find": "self:Elongating(false, backEnterLen == 0 and not isHit)",
+        "replace": "self:Elongating(false, backEnterLen == 0 and not isHit, btPrimaryForward == false and ph, btSecondaryForward == false and oh)"
+      },
+      {
+        "find": "function GoldenCudgel:Elongating(stretchForward, isMaxSpeed)",
+        "replace": "function GoldenCudgel:Elongating(stretchForward, isMaxSpeed, btPrimary, btSecondary)"
+      },
+      {
+        "find": "    vec.z = UE.Time.deltaTime * (isMaxSpeed and self.maxElongatingSpeed or self.elongatingSpeed) + vec.z\n    stretchPart.localScale = vec",
+        "replace": "    local btLength = vec.z\n    vec.z = UE.Time.deltaTime * (isMaxSpeed and self.maxElongatingSpeed or self.elongatingSpeed) + vec.z\n    stretchPart.localScale = vec\n    if vec.z > btLength then btGrew(self, btPrimary); btGrew(self, btSecondary) end"
+      },
+      {
+        "find": "function GoldenCudgel:CloseSkill()",
+        "replace": "function GoldenCudgel:CloseSkill()\n    pcall(btStopStretch, self)"
+      },
+      {
+        "find": "function GoldenCudgel:OnDead()",
+        "replace": "function GoldenCudgel:OnDead()\n    pcall(btStopStretch, self)"
+      },
+      {
+        "find": "function GoldenCudgel:OnGrab(a, g)",
+        "replace": "function GoldenCudgel:OnGrab(a, g)\n    if not g then pcall(btStopStretch, self, a) end"
+      }
+    ]
+  },
+  {
+    "module": "ChainHammerScript",
+    "sha256": "a74749159483307bf7797b5b4bcbeaad5492c0f9a2be076c2c6cdc700db41440",
+    "edits": [
+      {
+        "find": "function ChainHammer:Awake()",
+        "replace": "local function btEmit(self, hand) btHandPulse(self, hand, 'WeaponSkillActivate') end\nfunction ChainHammer:Awake()"
+      },
+      {
+        "find": "    \n    self:ActiveExtraChain(self.curChainIdx, true)",
+        "replace": "    \n    self:ActiveExtraChain(self.curChainIdx, true)\n    btReport(self, 'WeaponSkillRelease')"
+      },
+      {
+        "find": "    local count = (self.curChainIdx - self.extraStartIdx) + 1",
+        "replace": "    local count = (self.curChainIdx - self.extraStartIdx) + 1\n    local btRecalled = false"
+      },
+      {
+        "find": "            --self:ActiveExtraChain(self.curChainIdx, false, self:IsChainTaut(-1) and count * self.recallForceMlp * self.recallBaseForce or nil, -1)\n            self:ActiveExtraChain(self.curChainIdx, false)",
+        "replace": "            --self:ActiveExtraChain(self.curChainIdx, false, self:IsChainTaut(-1) and count * self.recallForceMlp * self.recallBaseForce or nil, -1)\n            self:ActiveExtraChain(self.curChainIdx, false)\n            if not btRecalled then\n                btRecalled = true\n                btReport(self, 'WeaponSkillRelease')\n            end"
+      },
+      {
+        "find": "    self:AddForceToAllChain(handVel, true)",
+        "replace": "    self:AddForceToAllChain(handVel, true)\n    if #self.chainsRB > 0 then btReport(self, 'WeaponSkillRelease') end"
+      },
+      {
+        "find": "                self.attachChain.attachedHand:HapticPulse()",
+        "replace": "                self.attachChain.attachedHand:HapticPulse()\n                btControllerPulse(self, self.attachChain.attachedHand, 'ChainHammer', btEmit, 0)"
+      },
+      {
+        "find": "            if not self.isOnline or (self.isOnline and ph.character.IsLocalPlayer) then\n                ph:HapticPulse()",
+        "replace": "            if not self.isOnline or (self.isOnline and ph.character.IsLocalPlayer) then\n                ph:HapticPulse()\n                btControllerPulse(self, ph, 'ChainHammer', btEmit, 0)"
+      },
+      {
+        "find": "            ph:HapticPulse()\n            sh:HapticPulse()",
+        "replace": "            ph:HapticPulse()\n            btControllerPulse(self, ph, 'ChainHammer', btEmit, 0)\n            sh:HapticPulse()\n            btControllerPulse(self, sh, 'ChainHammer', btEmit, 0)"
+      },
+      {
+        "find": "function ChainHammer:OnGrabAlwaysTrigger(ao, g)",
+        "replace": "function ChainHammer:OnGrabAlwaysTrigger(ao, g)\n    if not g then btEndController(self, 'ChainHammer') end"
+      }
+    ]
+  },
+  {
+    "module": "VampireAxeScript",
+    "sha256": "6774becf2113e2afe91910c7607c4054428210aed38eb21bd8806aa052fb9fba",
+    "edits": [
+      {
+        "find": "function vampireAxe:Awake()",
+        "replace": "local function btEmit(self, hand) btHandPulse(self, hand, 'WeaponSkillRelease') end\nlocal function btValid(self, hand) return self.startTime ~= nil and not IsNullOrDestroyed(self.stabFc) and not self.stabFc.attr:IsDead() and self.host.interact:GetPrimaryHand() == hand end\nfunction vampireAxe:Awake()"
+      },
+      {
+        "find": "        hand:HapticPulse(hand.character.skillOpenHapticCurve, 0.5, 2)",
+        "replace": "        hand:HapticPulse(hand.character.skillOpenHapticCurve, 0.5, 2)\n        self.btTgAbsorbHand = hand\n        btControllerPulse(self, hand, 'VampireAxe', btEmit, 0.5, btValid)"
+      },
+      {
+        "find": "function vampireAxe:StartAbsorb()",
+        "replace": "function vampireAxe:StartAbsorb()\n    self.btTgAbsorbHand = nil\n    btEndController(self, 'VampireAxe')"
+      },
+      {
+        "find": "function vampireAxe:CloseSkill()",
+        "replace": "function vampireAxe:CloseSkill()\n    self.btTgAbsorbHand = nil\n    btEndController(self, 'VampireAxe')"
+      },
+      {
+        "find": "return Class(nil, nil, vampireAxe)",
+        "replace": "function vampireAxe:OnGrab(attach, grabbed)\n    if not grabbed and (IsNullOrDestroyed(attach) or IsNullOrDestroyed(attach.attachedHand) or self.btTgAbsorbHand == attach.attachedHand) then\n        self.btTgAbsorbHand = nil\n        btEndController(self, 'VampireAxe')\n    end\nend\n\nreturn Class(nil, nil, vampireAxe)"
+      }
+    ]
+  },
+  {
+    "module": "ChineseSwordScript",
+    "sha256": "827852202a4916de46ef5c682464b66c514e56c5466d3dac7c051957361ecedc",
+    "edits": [
+      {
+        "find": "    local hitList = {}",
+        "replace": "    local hitList = {}\n    local btStrike = false"
+      },
+      {
+        "find": "                self.host.interact.rb, self.bladeCol, normal, camp)",
+        "replace": "                self.host.interact.rb, self.bladeCol, normal, camp)\n                btStrike = true"
+      },
+      {
+        "find": "    \n    CL.InteractTrigger.EndHitScan()",
+        "replace": "    \n    CL.InteractTrigger.EndHitScan()\n    if btStrike then btReport(self, 'WeaponSkillRelease') end"
+      }
+    ]
+  },
+  {
+    "module": "BloodthirstyScimitarScript",
+    "sha256": "526f58e31204af31cf33413ecf40e97c1794675ed28d2f36d332ef17d2178c5d",
+    "edits": [
+      {
+        "find": "    self.isOnSkill = true",
+        "replace": "    self.isOnSkill = true\n    self.btTgStruck = nil"
+      },
+      {
+        "find": "                CL.InteractTrigger.ApplyHitScanDamage(self.hitInfo[pu].col, self.host.interact, self.host.interact.rb, self.bladeCol, self.hitInfo[pu].normal, self.camp)",
+        "replace": "                CL.InteractTrigger.ApplyHitScanDamage(self.hitInfo[pu].col, self.host.interact, self.host.interact.rb, self.bladeCol, self.hitInfo[pu].normal, self.camp)\n                if self.isOnSkill and not self.btTgStruck then\n                    self.btTgStruck = true\n                    btReport(self, 'WeaponSkillRelease')\n                end"
+      }
+    ]
+  },
+  {
+    "module": "ThunderClawScript",
+    "sha256": "30e36eb0ca8c95259aba67595b004f18f46aaf6d181497b39ac12e27d84a7000",
+    "edits": [
+      {
+        "find": "    if self.bladeCount > 0 then",
+        "replace": "    if self.bladeCount > 0 then\n        local btBladesBefore = self.bladeCount"
+      },
+      {
+        "find": "    else\n        local state = GetNetworkIBState(self)\n        if CL.Network.VRNetworkManager.ClientOnline or self:UseLocalPvpBlades() then",
+        "replace": "        if self.bladeCount < btBladesBefore then btReport(self, 'WeaponSkillRelease') end\n    else\n        local state = GetNetworkIBState(self)\n        if CL.Network.VRNetworkManager.ClientOnline or self:UseLocalPvpBlades() then"
+      }
+    ]
+  },
+  {
+    "module": "ThunderWeaponScript",
+    "sha256": "9aba05b2909a453f1af0f151972422ff4234861c28614ddc3a9c8f62ac68962f",
+    "edits": [
+      {
+        "find": "    if #list > 0 then",
+        "replace": "    local btThunder = nil\n    if #list > 0 then"
+      },
+      {
+        "find": "self.host:NetworkCreateFlyObj(self.flyObjName, list[1].fc.ra:GetRoot().rbTrans.position, UE.Vector3.up)",
+        "replace": "btThunder = self.host:NetworkCreateFlyObj(self.flyObjName, list[1].fc.ra:GetRoot().rbTrans.position, UE.Vector3.up)"
+      },
+      {
+        "find": "self.host:CreateFlyObj(self.flyObjName, list[1].fc.ra:GetRoot().rbTrans.position, UE.Vector3.up)",
+        "replace": "btThunder = self.host:CreateFlyObj(self.flyObjName, list[1].fc.ra:GetRoot().rbTrans.position, UE.Vector3.up)"
+      },
+      {
+        "find": "self.host:NetworkCreateFlyObj(self.flyObjName, center +",
+        "replace": "btThunder = self.host:NetworkCreateFlyObj(self.flyObjName, center +"
+      },
+      {
+        "find": "self.host:CreateFlyObj(self.flyObjName, center +",
+        "replace": "btThunder = self.host:CreateFlyObj(self.flyObjName, center +"
+      },
+      {
+        "find": "    CL.SkyThunder.SkipPrepare = false",
+        "replace": "    CL.SkyThunder.SkipPrepare = false\n    if btThunder then btReport(self, 'WeaponSkillRelease') end"
+      }
+    ]
+  },
+  {
+    "module": "DragonwingGlaiveScript",
+    "sha256": "8de0cb8c24f1755f12466d0c0b97e1112ccc8b505ab8c91b63a428357aee150e",
+    "edits": [
+      {
+        "find": "                self:ChangeState(self.state_winged)",
+        "replace": "                self:ChangeState(self.state_winged)\n                btReport(self, 'WeaponSkillRelease')"
+      },
+      {
+        "find": "    character.aiProxy:IgnoreDamage(true)",
+        "replace": "    character.aiProxy:IgnoreDamage(true)\n    btReport(self, 'WeaponSkillRelease')"
+      }
+    ]
+  },
+  {
+    "module": "InspectorGunScript",
+    "sha256": "eacbdd024e1536cb881a00a7c6a352e1a838bcf3bc4c35e53cc1e090fc59fad7",
+    "edits": [
+      {
+        "find": "    self.panel = CL.HUDMgr.Instance:GetOrCreatePanel(\"RuntimeInspector\")\n    local scp = self.panel.gameObject:GetComponent(\"RuntimeInspector\")\n    scp:Inspect(trans.gameObject)",
+        "replace": "    self.panel = CL.HUDMgr.Instance:GetOrCreatePanel(\"RuntimeInspector\")\n    local scp = self.panel.gameObject:GetComponent(\"RuntimeInspector\")\n    scp:Inspect(trans.gameObject)\n    btReport(self, 'ItemUse')"
+      },
+      {
+        "find": "function InspectorGun:RefleshInspector(trans)\n    local scp = self.panel.gameObject:GetComponent(\"RuntimeInspector\")\n    scp:Inspect(trans.gameObject)",
+        "replace": "function InspectorGun:RefleshInspector(trans)\n    local scp = self.panel.gameObject:GetComponent(\"RuntimeInspector\")\n    scp:Inspect(trans.gameObject)\n    btReport(self, 'ItemUse')"
+      }
+    ]
+  },
+  {
+    "module": "FirecrackerBaseScript",
+    "sha256": "2e6a4b05bc13e5e5c7c2c472aa46e5d547bcbf18f83ec6e8da38424563419453",
+    "edits": [
+      {
+        "find": "    self:Ignite()",
+        "replace": "    local btLitBefore = self.isIgnite\n    self:Ignite()"
+      },
+      {
+        "find": "    self:Ignite()",
+        "replace": "    self:Ignite()\n    if not btLitBefore and self.isIgnite then btReport(self, 'ItemUse') end"
+      }
+    ]
+  },
+  {
+    "module": "FlammableTorchScript",
+    "sha256": "01eabb892b65b2804d61456f34c939f7039ec824e23adadae31705bab9c976b4",
+    "edits": [
+      {
+        "find": "function FlammableTorch:Start()",
+        "replace": "local function btEmit(self) btReport(self, 'ItemUse') end\nlocal function btValid(self, token) return self.isBurning end\nfunction FlammableTorch:Start()"
+      },
+      {
+        "find": "    self.flameEffect:Play()",
+        "replace": "    self.flameEffect:Play()\n    btOnce(self, 'active', self, false, btEmit, btValid)"
+      },
+      {
+        "find": "function FlammableTorch:StopBurning()",
+        "replace": "function FlammableTorch:StopBurning()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function FlammableTorch:CloseSkill()",
+        "replace": "function FlammableTorch:CloseSkill()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function FlammableTorch:OnGrab(a, g)",
+        "replace": "function FlammableTorch:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      }
+    ]
+  },
+  {
+    "module": "BrandingIronScript",
+    "sha256": "45c01089a3ee1f15aae46efffb0023288abc12e73495e8ed3d03868446b90171",
+    "edits": [
+      {
+        "find": "            self.decalExtra, self.brandPoint.position, UE.Quaternion.LookRotation(self.brandPoint.forward, self.brandPoint.up), false, 1)",
+        "replace": "            self.decalExtra, self.brandPoint.position, UE.Quaternion.LookRotation(self.brandPoint.forward, self.brandPoint.up), false, 1)\n            btReport(self, 'ItemUse')"
+      }
+    ]
+  },
+  {
+    "module": "BrandingIronStabableScript",
+    "sha256": "55a70582746abe752cd362ab1070920625345e5ca72bf498f5a7f0dadd964a3c",
+    "edits": [
+      {
+        "find": "function BrandingIronStabable:Start()",
+        "replace": "local function btEmit(self) btReport(self, 'WeaponSkillRelease') end\nlocal function btValid(self, token) return self.stabFc == token and not IsNullOrDestroyed(token) and self.stabMu ~= nil end\nfunction BrandingIronStabable:Start()"
+      },
+      {
+        "find": "    self.hitInfos[self.stabFc] = UE.Time.time + self.hitScanInterval",
+        "replace": "    self.hitInfos[self.stabFc] = UE.Time.time + self.hitScanInterval\n    btOnce(self, 'active', self.stabFc, false, btEmit, btValid)"
+      },
+      {
+        "find": "function BrandingIronStabable:StopStabDamage()",
+        "replace": "function BrandingIronStabable:StopStabDamage()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function BrandingIronStabable:OnGrab(a, g)",
+        "replace": "function BrandingIronStabable:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      },
+      {
+        "find": "function BrandingIronStabable:OnDead()",
+        "replace": "function BrandingIronStabable:OnDead()\n    btEnd(self, 'active')"
+      }
+    ]
+  },
+  {
+    "module": "BuffGunScript",
+    "sha256": "95cdf1f38256ea3ee109ae716efef955f2a47b5f89c2fa7e42530dff0b1846fd",
+    "edits": [
+      {
+        "find": "            self.menu:AddBuff(pu)",
+        "replace": "            self.menu.btTgGiver = self\n            self.menu:AddBuff(pu)"
+      },
+      {
+        "find": "            self.menu:AddBuff(pu)",
+        "replace": "            self.menu:AddBuff(pu)\n            self.menu.btTgGiver = nil"
+      }
+    ]
+  },
+  {
+    "module": "BuffMenuScript",
+    "sha256": "9a4975c9f34467db9a6efdef00accd03d5311b582f381933869efebe739cac68",
+    "edits": [
+      {
+        "find": "            CL.BuffMgr.Instance:AddBuff(pu.character.attr, curBuff.Name)",
+        "replace": "            CL.BuffMgr.Instance:AddBuff(pu.character.attr, curBuff.Name)\n            if self.btTgGiver then\n                local self = self.btTgGiver\n                btReport(self, 'ItemUse')\n            end"
+      },
+      {
+        "find": "            CL.BuffMgr.Instance:AddBuff(pu.attr, curBuff.Name)",
+        "replace": "            CL.BuffMgr.Instance:AddBuff(pu.attr, curBuff.Name)\n            if self.btTgGiver then\n                local self = self.btTgGiver\n                btReport(self, 'ItemUse')\n            end"
+      },
+      {
+        "find": "            pu:UpgradeForceLevel()",
+        "replace": "            pu:UpgradeForceLevel()\n            if self.btTgGiver then\n                local self = self.btTgGiver\n                btReport(self, 'ItemUse')\n            end"
+      }
+    ]
+  },
+  {
+    "module": "PotionBaseScript",
+    "sha256": "8365735921dc731cc6a232c23d6b98ae0d3d8f02901570b16fb4d0a830b07772",
+    "edits": [
+      {
+        "find": "    if not self.isOpen then",
+        "replace": "    local btCapWasOpen = self.isOpen\n    if not self.isOpen then"
+      },
+      {
+        "find": "        self:CloseBottle()\n    end\nend\n\nfunction PotionBase:InitBottle",
+        "replace": "        self:CloseBottle()\n    end\n    if btCapWasOpen ~= self.isOpen then btReport(self, 'ItemUse') end\nend\n\nfunction PotionBase:InitBottle"
+      },
+      {
+        "find": "    self:StartRecordValue()",
+        "replace": "    self:StartRecordValue()\n    self.btTgPoured = nil"
+      },
+      {
+        "find": "    self.curValue = self.curValue - self.perValue",
+        "replace": "    self.curValue = self.curValue - self.perValue\n    if self.perValue > 0 and not self.btTgPoured then\n        self.btTgPoured = true\n        btReport(self, 'ItemUse')\n    end"
+      }
+    ]
+  },
+  {
+    "module": "WineScript",
+    "sha256": "ce4af79ddb3806da13b370e2ed93322c17cb895562cee444baf9af79963d8712",
+    "edits": [
+      {
+        "find": "CL.WineFireUtility.SpawnFireZone(self.alcoholFireZone, self.host.interact, self.fuseCol.transform.position, self.fuseCol)",
+        "replace": "local btZone = CL.WineFireUtility.SpawnFireZone(self.alcoholFireZone, self.host.interact, self.fuseCol.transform.position, self.fuseCol)\n        if btZone then btReport(self, 'ItemUse') end"
+      }
+    ]
+  },
+  {
+    "module": "ManualRevolverScript",
+    "sha256": "d329ba140d326c3cf3049eec4875a7d7dbac30a050b22d1c9af4e13768429949",
+    "edits": [
+      {
+        "find": "function ManualRevolver:Reload()\n    self.useBulletCount = 0\n    self.readyShoot = true",
+        "replace": "function ManualRevolver:Reload()\n    local btWasUnloaded = self.readyShoot == false\n    self.useBulletCount = 0\n    self.readyShoot = true\n    if btWasUnloaded then btReport(self, 'WeaponReload') end"
+      },
+      {
+        "find": "    if self.isEnhance and bullet and bullet.script then",
+        "replace": "    if not IsNullOrDestroyed(bullet) then btReport(self, 'PistolFire') end\n    if self.isEnhance and bullet and bullet.script then"
+      }
+    ]
+  },
+  {
+    "module": "ManualLoadByJointScript",
+    "sha256": "b8dd675ae5efadd0e19f3fd86e05cb419a68f580b0508870bf9f46421c6d7fa7",
+    "edits": [
+      {
+        "find": "function ManualLoadByJoint:Reload()\n    self.useBulletCount = 0\n    self.readyShoot = true",
+        "replace": "function ManualLoadByJoint:Reload()\n    local btWasUnloaded = self.readyShoot == false\n    self.useBulletCount = 0\n    self.readyShoot = true\n    if btWasUnloaded then btReport(self, 'WeaponReload') end"
+      }
+    ]
+  },
+  {
+    "module": "GrenadeLauncherSimpleScript",
+    "sha256": "6ee92897d7a4ecbac686308d203c7a3a215b96b143c7186e151157884ad7556c",
+    "edits": [
+      {
+        "find": "function GrenadeLauncherSimple:OnShoot()\n    self:AddRecoil()\n    self:HolderPushBack(5)",
+        "replace": "function GrenadeLauncherSimple:OnShoot()\n    self:AddRecoil()\n    self:HolderPushBack(5)\n    if self.isOnline and CL.Network.VRNetworkManager.ClientOnline and not CL.Network.VRNetworkManager.ServerOnline then\n        btReport(self, 'LauncherFire')\n    end"
+      },
+      {
+        "find": "function GrenadeLauncherSimple:InitBullet(ib)\n    local ph = self.host.interact:GetPrimaryHand()\n    if not IsNullOrDestroyed(ib) then\n        TryAerialStay(ph)",
+        "replace": "function GrenadeLauncherSimple:InitBullet(ib)\n    local ph = self.host.interact:GetPrimaryHand()\n    if not IsNullOrDestroyed(ib) then\n        TryAerialStay(ph)\n        btReport(self, 'LauncherFire')"
+      }
+    ]
+  },
+  {
+    "module": "ManualShotGunScript",
+    "sha256": "2849f00d63d74727d76d8947a8132287739a68bad06027f608343e09461e9bc9",
+    "edits": [
+      {
+        "find": "return Class(Require(\"Weapon/WeaponFlyObjBaseScript\"), nil, ManualShotGun)",
+        "replace": "local base = Require(\"Weapon/WeaponFlyObjBaseScript\")\nfunction ManualShotGun:PlayShootAction()\n    local projectile = base.PlayShootAction(self)\n    if not IsNullOrDestroyed(projectile) then btReport(self, 'ShotgunFire') end\n    return projectile\nend\n\nreturn Class(base, nil, ManualShotGun)"
+      }
+    ]
+  },
+  {
+    "module": "ForestockScript",
+    "sha256": "17479928225971d428dbf82e937835668d80c7be241569e5da9c49f49dc8a8f5",
+    "edits": [
+      {
+        "find": "function Forestock:Start()",
+        "replace": "local function btPumpEndpoint(self, hand, reload)\n    local item = self.ib\n    if IsNullOrDestroyed(item) or IsNullOrDestroyed(hand) then return end\n    local owner = item:GetPrimaryHand()\n    if IsNullOrDestroyed(owner) or owner == hand or owner.character ~= hand.character or not owner.character.IsLocalPlayer then return end\n    local hands, routes = owner.character.hands, rawget(_G, '__BattleTalentTrueGear_Report_v1')\n    if not hands or not routes then return end\n    if hands[0] == hand then\n        if reload then routes.__rightPump(item) else routes.__rightPumpBack(item) end\n    elseif hands[1] == hand then\n        if reload then routes.__leftPump(item) else routes.__leftPumpBack(item) end\n    end\nend\n\nlocal function btReturnAfterShortPull(self)\n    local hand = self.__btTravelHand\n    self.__btTravelHand = nil\n    if hand and not self.__btSawRear then pcall(btPumpEndpoint, self, hand, false) end\nend\n\nfunction Forestock:Start()"
+      },
+      {
+        "find": "function Forestock:OnGrab(a, g)",
+        "replace": "function Forestock:OnGrab(a, g)\n    if not g then self.__btRearHand, self.__btTravelHand, self.__btSawRear = nil, nil, nil end"
+      },
+      {
+        "find": "function Forestock:UnLock()",
+        "replace": "function Forestock:UnLock()\n    self.__btRearHand, self.__btTravelHand, self.__btSawRear = nil, nil, nil"
+      },
+      {
+        "find": "function Forestock:OnDisable()",
+        "replace": "function Forestock:OnDisable()\n    self.__btRearHand, self.__btTravelHand, self.__btSawRear = nil, nil, nil"
+      },
+      {
+        "find": "function Forestock:LoadPointAction()",
+        "replace": "function Forestock:LoadPointAction()\n    if not self.isLocked and not self.isLoadPoint and self.isPulling and self.usingHand and not self.__btRearHand then\n        self.__btRearHand, self.__btSawRear = self.usingHand, true\n        pcall(btPumpEndpoint, self, self.__btRearHand, false)\n    end"
+      },
+      {
+        "find": "function Forestock:LoadCompleted()",
+        "replace": "function Forestock:LoadCompleted()\n    local btHand = not self.isLocked and self.__btRearHand and (self.isPulling and self.usingHand or self.__btRearHand)\n    self.__btRearHand, self.__btTravelHand = nil, nil"
+      },
+      {
+        "find": "    self.main:OnLoadCompeleted()",
+        "replace": "    self.main:OnLoadCompeleted()\n    if btHand then pcall(btPumpEndpoint, self, btHand, true) end"
+      },
+      {
+        "find": "    self.attach.trans.position = handPos",
+        "replace": "    self.attach.trans.position = handPos\n    if self.isPulling and not self.isLocked and not self.__btSawRear then\n        local travel = -diffZ\n        if self.pullMaxDis - travel < 0.02 then\n            self.__btSawRear = true\n        elseif travel >= 0.04 then\n            self.__btTravelHand = self.usingHand\n        elseif travel < 0.02 and self.__btTravelHand then\n            btReturnAfterShortPull(self)\n        end\n    end"
+      },
+      {
+        "find": "                else\n                    self:ResetReachCheck()",
+        "replace": "                else\n                    btReturnAfterShortPull(self)\n                    self:ResetReachCheck()"
+      },
+      {
+        "find": "function Forestock:ResetReachCheck()",
+        "replace": "function Forestock:ResetReachCheck()\n    self.__btTravelHand, self.__btSawRear = nil, nil"
+      }
+    ]
+  },
+  {
+    "module": "ArrowPullerScript",
+    "sha256": "d662e7a3b42fa273b0988eee8feaf92e34e47ed7f15d201fb16e94431cba6031",
+    "edits": [
+      {
+        "find": "function ArrowPuller:StartPull()",
+        "replace": "function ArrowPuller:StartPull()\n    local btDrawHand, btHeldArrow\n    pcall(function()\n        local hand, item = self.triggerHand, self.ib\n        if IsNullOrDestroyed(hand) or hand.PullingString or IsNullOrDestroyed(item) then return end\n        local owner = item:GetPrimaryHand()\n        if IsNullOrDestroyed(owner) or owner == hand or owner.character ~= hand.character or not owner.character.IsLocalPlayer then return end\n        local grip = owner.attachTo\n        if IsNullOrDestroyed(grip) or grip.attachedHand ~= owner or grip.interact ~= item then return end\n        btDrawHand = hand\n        local attach = hand.attachTo\n        if IsNullOrDestroyed(attach) or attach.attachedHand ~= hand then return end\n        local arrow = attach.interact\n        if IsNullOrDestroyed(arrow) then return end\n        local name = arrow.prefabName\n        if name == 'Arrow' or name == 'ArrowLua' or name == 'Arrow_Strong' or name == 'Arrow_Explode' or name == 'Arrow_Connect' or name == 'Arrow_Curse' or name == 'Arrow_Energy' or name == 'Arrow_Hook' or name == 'Arrow_Propeller' then\n            btHeldArrow = arrow\n        end\n    end)"
+      },
+      {
+        "find": "    self.justPull = true\n\n    return true",
+        "replace": "    self.justPull = true\n\n    if btDrawHand then\n        pcall(function()\n            local item = self.ib\n            if IsNullOrDestroyed(item) or IsNullOrDestroyed(btDrawHand) or not btDrawHand.PullingString then return end\n            local owner = item:GetPrimaryHand()\n            if IsNullOrDestroyed(owner) or owner == btDrawHand or owner.character ~= btDrawHand.character or not owner.character.IsLocalPlayer then return end\n            local hands, routes = owner.character.hands, rawget(_G, '__BattleTalentTrueGear_Report_v1')\n            if not hands or not routes then return end\n            local loaded = self.bow and self.bow.putedWeapon\n            local manual = not IsNullOrDestroyed(btHeldArrow) and (loaded == btHeldArrow or (type(loaded) == 'table' and loaded[1] == btHeldArrow))\n            if hands[0] == btDrawHand then\n                if manual then routes.__rightNock(item) else routes.__rightDraw(item) end\n            elseif hands[1] == btDrawHand then\n                if manual then routes.__leftNock(item) else routes.__leftDraw(item) end\n            end\n        end)\n    end\n    return true"
+      },
+      {
+        "find": "function ArrowPuller:UpdatePull()",
+        "replace": "local function btPullActive(self, hand)\n    return self.usingHand == hand and self.currentState == self.PullerState.PULLING and hand.PullingString\n        and not IsNullOrDestroyed(self.ib) and self.ib:GetPrimaryHand() ~= hand\nend\nlocal function btPullBeat(self, hand) btHandPulse(self, hand, 'BowDraw', self.ib) end\nfunction ArrowPuller:UpdatePull()"
+      },
+      {
+        "find": "                self.usingHand:HapticPulse(self.usingHand.character.hitHapticCurve, 0.1, UE.Random.Range(0.25, 0.5))",
+        "replace": "                self.usingHand:HapticPulse(self.usingHand.character.hitHapticCurve, 0.1, UE.Random.Range(0.25, 0.5))\n                btControllerPulse(self, self.usingHand, 'PullMotion', btPullBeat, 0.1, btPullActive, self.ib)"
+      },
+      {
+        "find": "function ArrowPuller:OnPullingExit()",
+        "replace": "function ArrowPuller:OnPullingExit()\n    btEndController(self, 'PullMotion')"
+      },
+      {
+        "find": "function ArrowPuller:OnGrab(a, g)",
+        "replace": "function ArrowPuller:OnGrab(a, g)\n    if not g then btReleasePull(self, a) end"
+      }
+    ]
+  },
+  {
+    "module": "CrossBowPullerScript",
+    "sha256": "35a7c3c2f2fd5eb590fe6cc49f09932297438553fc4ea16baf06de65539d577b",
+    "edits": [
+      {
+        "find": "function crossBowPuller:StartPull(usingHand)",
+        "replace": "function crossBowPuller:StartPull(usingHand)\n    local btDrawHand, btHeldArrow\n    pcall(function()\n        local hand, item = usingHand, self.ib\n        if IsNullOrDestroyed(hand) or hand.PullingString or IsNullOrDestroyed(item) then return end\n        local owner = item:GetPrimaryHand()\n        if IsNullOrDestroyed(owner) or owner == hand or owner.character ~= hand.character or not owner.character.IsLocalPlayer then return end\n        local grip = owner.attachTo\n        if IsNullOrDestroyed(grip) or grip.attachedHand ~= owner or grip.interact ~= item then return end\n        btDrawHand = hand\n        local attach = hand.attachTo\n        if IsNullOrDestroyed(attach) or attach.attachedHand ~= hand then return end\n        local arrow = attach.interact\n        if IsNullOrDestroyed(arrow) then return end\n        local name = arrow.prefabName\n        if name == 'Arrow' or name == 'ArrowLua' or name == 'Arrow_Strong' or name == 'Arrow_Explode' or name == 'Arrow_Connect' or name == 'Arrow_Curse' or name == 'Arrow_Energy' or name == 'Arrow_Hook' or name == 'Arrow_Propeller' then\n            btHeldArrow = arrow\n        end\n    end)"
+      },
+      {
+        "find": "    self.spawnArrowSound.soundInfo:Play(self.ib.trans.position)\n    return true",
+        "replace": "    self.spawnArrowSound.soundInfo:Play(self.ib.trans.position)\n    if btDrawHand then\n        pcall(function()\n            local item = self.ib\n            if IsNullOrDestroyed(item) or IsNullOrDestroyed(btDrawHand) or not btDrawHand.PullingString then return end\n            local owner = item:GetPrimaryHand()\n            if IsNullOrDestroyed(owner) or owner == btDrawHand or owner.character ~= btDrawHand.character or not owner.character.IsLocalPlayer then return end\n            local hands, routes = owner.character.hands, rawget(_G, '__BattleTalentTrueGear_Report_v1')\n            if not hands or not routes then return end\n            local loaded = self.main and self.main.putedWeapon\n            local manual = not IsNullOrDestroyed(btHeldArrow) and (loaded == btHeldArrow or (type(loaded) == 'table' and loaded[1] == btHeldArrow))\n            if hands[0] == btDrawHand then\n                if manual then routes.__rightNock(item) else routes.__rightDraw(item) end\n            elseif hands[1] == btDrawHand then\n                if manual then routes.__leftNock(item) else routes.__leftDraw(item) end\n            end\n        end)\n    end\n    return true"
+      },
+      {
+        "find": "function crossBowPuller:UpdatePull()",
+        "replace": "local function btPullActive(self, hand)\n    return self.usingHand == hand and self.currentState == self.PullerState.PULLING and hand.PullingString\n        and not IsNullOrDestroyed(self.ib) and self.ib:GetPrimaryHand() ~= hand\nend\nlocal function btPullBeat(self, hand) btHandPulse(self, hand, 'BowDraw', self.ib) end\nfunction crossBowPuller:UpdatePull()"
+      },
+      {
+        "find": "            self.usingHand:HapticPulse(self.usingHand.character.hitHapticCurve, 0.1, UE.Random.Range(0.25, 0.5))",
+        "replace": "            self.usingHand:HapticPulse(self.usingHand.character.hitHapticCurve, 0.1, UE.Random.Range(0.25, 0.5))\n            btControllerPulse(self, self.usingHand, 'PullMotion', btPullBeat, 0.1, btPullActive, self.ib)"
+      },
+      {
+        "find": "function crossBowPuller:OnPullingExit()",
+        "replace": "function crossBowPuller:OnPullingExit()\n    btEndController(self, 'PullMotion')"
+      }
+    ]
+  },
+  {
+    "module": "AxeGunScript",
+    "sha256": "34b3445f9be55ec87f13f7743dfa57eaa4ea14e45afa81b3c025e40b20a7b0fc",
+    "edits": [
+      {
+        "find": "function AxeGun:Awake()",
+        "replace": "local function btEmit(self) btReport(self, 'LaserFire') end\nlocal function btValid(self, token) return self.onShoot and not IsNullOrDestroyed(self.laser) and self.laser.trans.parent == self.shootPosition end\nfunction AxeGun:Awake()"
+      },
+      {
+        "find": "    self.laser.trans:SetParent(self.shootPosition)\n    \n    --effect",
+        "replace": "    self.laser.trans:SetParent(self.shootPosition)\n    \n    --effect\n    btOnce(self, 'active', self, false, btEmit, btValid)"
+      },
+      {
+        "find": "function AxeGun:StopShoot()",
+        "replace": "function AxeGun:StopShoot()\n    btEnd(self, 'active')"
+      },
+      {
+        "find": "function AxeGun:OnGrab(a, g)",
+        "replace": "function AxeGun:OnGrab(a, g)\n    if not g then btRelease(self, a) end"
+      },
+      {
+        "find": "function AxeGun:OnDestroy()",
+        "replace": "function AxeGun:OnDestroy()\n    btEnd(self, 'active')"
+      }
+    ]
+  },
+  {
+    "module": "CrossBowConnectPullerScript",
+    "sha256": "2012f1165d5a6017972cf65714aab5ebcc195cc4c8acec2200e25848ac1003a2",
+    "edits": [
+      {
+        "find": "function crossBowConnectPuller:UpdatePull()",
+        "replace": "local function btPullActive(self, hand)\n    return self.usingHand == hand and self.currentState == self.PullerState.PULLING and hand.PullingString\n        and not IsNullOrDestroyed(self.ib) and self.ib:GetPrimaryHand() ~= hand\nend\nlocal function btPullBeat(self, hand) btHandPulse(self, hand, 'BowDraw', self.ib) end\nfunction crossBowConnectPuller:UpdatePull()"
+      },
+      {
+        "find": "            self.usingHand:HapticPulse(self.usingHand.character.hitHapticCurve, 0.1, UE.Random.Range(0.25, 0.5))",
+        "replace": "            self.usingHand:HapticPulse(self.usingHand.character.hitHapticCurve, 0.1, UE.Random.Range(0.25, 0.5))\n            btControllerPulse(self, self.usingHand, 'PullMotion', btPullBeat, 0.1, btPullActive, self.ib)"
+      }
+    ]
+  },
+  {
+    "module": "ElementalGunScript",
+    "sha256": "37413707bb166ce545075aa63c2bafbd1496db9784be6a5c6bdb3fbc5de9382e",
+    "edits": [
+      {
+        "find": "return Class(Require(\"Weapon/WeaponFlyObjBaseScript\"), nil, ElementalGun)",
+        "replace": "local base = Require(\"Weapon/WeaponFlyObjBaseScript\")\nfunction ElementalGun:OnShoot(projectile)\n    base.OnShoot(self, projectile)\n    if not IsNullOrDestroyed(projectile) then btReport(self, 'ElementalGunFire') end\nend\n\nreturn Class(base, nil, ElementalGun)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+# Preserve the original bytes of sources, embedded rules and hash-checked inputs.
+*.cs -text
+*.json -text
+*.csv -text
+*.sln text eol=crlf
